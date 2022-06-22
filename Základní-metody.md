@@ -252,6 +252,7 @@ V tomto místě je vhodné upřesnit, jaké parametry bude obsahovat přesměrov
 |**resultCode**|*Number*|Výsledek operace, [viz výčet](Volání-rozhraní-eAPI#operation-return-code).
 |**resultMessage**|*String*|Textový popis výsledku operace.
 |paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](Průběh-platby#trx-life-cycle).
+|authCode|*String*|Autorizační kód platby. Vrací se pouze v případě, že platba je ve stavu Platba potvrzena (4) nebo ve stavu Čekání na zúčtování (7) nebo ve stavu Zúčtováno (8).
 |merchantData|*String*|Data přijatá od obchodníka v `payment/init` operaci. Mohou sloužit např. pro udržení kontinuity procesu na e-shopu, kódována v BASE64. Maximální délka po zakódování 255 znaků.
 |statusDetail|*String*|Detailní stav platby (tzv. mikrostav), obsahuje například důvod zamítnutí platby, viz [popis](Průběh-platby#status-detail).
 |**signature**|*String*|Podpis odpovědi, kódováno v BASE64.
