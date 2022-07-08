@@ -93,7 +93,7 @@ Popis parametrů objektu `initParams`, obchodník dané hodnoty v nezměněné p
   "dttm":"20220125131601",
   "resultCode": 0,
   "resultMessage":"OK",
-  "checkoutParams": {
+  "initParams": {
     "apiVersion": 2,
     "apiVersionMinor": 0,
     "paymentMethodType": "CARD",
@@ -125,9 +125,9 @@ Popis parametrů objektu `initParams`, obchodník dané hodnoty v nezměněné p
  }
 ```
 
-Poté, co obchodník získá v odpovědi na volání `googlepay/echo` parametry předané v `checkoutParams`, provede na straně e-shopu vložení/vygenerování javascriptu pro inicializaci Google Pay platby, javascript je možné vygenerovat podle následující šablony, je potřeba nahradit všechny výskyty proměnných, které jsou uvedeny ve formátu `${variable}`. 
+Poté, co obchodník získá v odpovědi na volání `googlepay/echo` parametry předané v `initParams`, provede na straně e-shopu vložení/vygenerování javascriptu pro inicializaci Google Pay platby, javascript je možné vygenerovat podle následující šablony, je potřeba nahradit všechny výskyty proměnných, které jsou uvedeny ve formátu `${variable}`. 
 
-Parametry `${totalPrice}` a `${currencyCode}` nejsou součástí `checkoutParams`, je potřeba je vyplnit dle zpracovávané platby. Částku nastavte jako celkovou částku s přesností na dvě desetinná místa. Formát měny musí odpovídat `ISO 4217 alphabetic currency code`.
+Parametry `${totalPrice}` a `${currencyCode}` nejsou součástí `initParams`, je potřeba je vyplnit dle zpracovávané platby. Částku nastavte jako celkovou částku s přesností na dvě desetinná místa. Formát měny musí odpovídat `ISO 4217 alphabetic currency code`.
 
 
 ```
