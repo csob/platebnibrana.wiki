@@ -63,7 +63,7 @@ Tato operace umožňuje získat parametry pro inicializaci Google Pay. Parametry
 |initParams|*Object*|Parametry pro inicializaci javascriptu pro Google Pay platbu, vyplněno v případě, že `resultCode` je `0`.
 |**signature**|*String*|Podpis odpovědi, kódováno v BASE64.
 
-Popis parametrů objektu `checkoutParams`, obchodník dané hodnoty v nezměněné podobě vyplní do js (viz dále) pro inicializaci Google Pay.
+Popis parametrů objektu `initParams`, obchodník dané hodnoty v nezměněné podobě vyplní do js (viz dále) pro inicializaci Google Pay.
 
 | Položka | Typ | Popis
 |---|---|---
