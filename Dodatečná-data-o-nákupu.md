@@ -1,5 +1,16 @@
 **Tučně** uvedené parametry jsou pro volání povinné.
 
+Upozornění: u všech parametrů typu *String* je prováděna následující validace: hodnota nesmí začínat nebo končit *whitespace* znakem (mezerou, tabulátorem, koncem řádku). Pokud jej obsahuje, vrací se v odpovědi
+
+```
+HTTP/1.1 400 Bad request
+Content-Type: application/json
+
+{
+  "resultCode": 100,
+  "resultMessage": "Invalid format of email, begins/ends with whitespace"
+}
+```
 
 --------
 ### <i class="icon-refresh"></i>`customer` data <a name="customer">&nbsp;</a>
