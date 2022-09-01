@@ -89,7 +89,7 @@ V následující části je uveden přehled výše zmíněných **základních d
 |---|---|---
 |**amount**|*Number*|Částka daně v setinách základní měny (např. `5000` odpovídá 50,00 Kč)
 |**currency**|*String*|Měna dle formátu ISO 4217; pro mallpay platební metodu povolena pouze `CZK`
-|**vatRate**|*Number*|Daňová sazba jako celé číslo (hodnota `15` odpovídá 15% sazbě)
+|**vatRate**|*Number*|Daňová sazba jako přirozené číslo (hodnota `15` odpovídá 15% sazbě)
 
 
 ***Příklad vyplnění 15% daňové sazby 50,- Kč***
