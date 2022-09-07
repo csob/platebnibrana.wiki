@@ -188,6 +188,7 @@ V následující části je uveden přehled výše zmíněných **složitější
 |carrierCustom|*String*|Upřesnění dopravce v případě, že jej nelze specifikovat pomocí `carrierId`.
 |**items**|*Array*|Položky objednávky, popis [viz datová struktura order item](Metody-pro-platbu-mallpay#order-item).
 
+Počet položek objednávky není neomezený. Platí, že celková délka struktury *order* serializovaná jako JSON nesmí překročit 4000 znaků.
 
 ***Příklad vyplnění objednávky (jedna položka, uvedena fakturační adresa):***
 ```JSON
