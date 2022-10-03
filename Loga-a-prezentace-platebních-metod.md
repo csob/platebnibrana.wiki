@@ -1,17 +1,16 @@
-Na stránku košíku ve vašem e-shopu (případně do popisu platebních metod) umístěte loga platebních metod, které příjímáte. U platebních karet jsou to tzv. akceptační loga (“acceptance marks”) asociací Visa, Mastercard a případně Diners Club (pokud akceptujete). 
+Na stránku košíku ve vašem e-shopu (případně do popisu platebních metod) umístěte loga platebních metod, které příjímáte. U platebních karet jsou to tzv. akceptační loga (“acceptance marks”) asociací Visa a Mastercard. 
 
 Peněženky Apple Pay, platební tlačítko ČSOB a mallpay mají vlastní loga a pravidla. Obecně platí, že žádné logo by nemělo být zobrazeno ve větší velikosti než ostatní loga. Použijete-li PNG ikony, nezvětšujte je. Potřebujete-li konkrétní velikost, vyrobte si ji z vektorových formátů nebo použijte SVG.
 
-## Platební karty (Visa, Mastercard, Diners Club)
+## Platební karty (Visa, Mastercard)
 
-[[img/shared/mastercard/mastercard-logo.png | height=30px]]  [[img/shared/visa/visa-logo.png | height=30px]]  [[img/shared/dinersclub/DCI-logo.png | height=30px]]
+[[img/shared/mastercard/mastercard-logo.png | height=30px]]  [[img/shared/visa/visa-logo.png | height=30px]]
 
 Balíček ikon obsahuje následující loga:
 * Mastercard
 * Maestro
 * Visa
 * Visa V Pay
-* Diners Club
 
 Obě asociace používají pro technologii ověřování plateb 3D Secure odlišné komerční názvy, které mají i logo:
 * Mastercard Identity Check
