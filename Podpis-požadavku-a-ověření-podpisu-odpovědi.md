@@ -163,6 +163,9 @@ RETEZEC_ZPRAVY = "M1MIPS0000|20220125131615"
 signature = BASE64_ENCODE(RSA_SIGN(RETEZEC_ZPRAVY))
 ```
 
+***Možnost debuggingu hodnoty RETEZEC_ZPRAVY pro POST a PUT metody***
+
+API v integrační prostředí vrací pro každý `POST` a `PUT` požadavek speciální HTTP response header `REQUEST_TEXT_TO_SIGN`. Obsahuje hodnotu `RETEZEC_ZPRAVY` sestavenou z parametrů přijatého požadavku (platební brána tuto hodnotu následně použije pro ověření podpisu požadavku). Pomocí této response header si může obchodník zkontrolovat, zda hodnota `RETEZEC_ZPRAVY` sestavená na straně eshopu odpovídá tomu, co sestaví platební brána.
 
 
 Postup ověření podpisu odpovědi <a name="response-verification">&nbsp;</a>
