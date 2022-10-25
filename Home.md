@@ -24,7 +24,7 @@ Podle toho, které služby platební brány používáte, si prosím prostudujte
 1. Máte-li Apple Pay integrovanou přímo v e-shopu, je nutné přejít na nový způsob obsluhy Apple Pay, který pracuje s dodatečnými daty o platbě [při inicializaci](Metody-pro-Apple-Pay#applepay-init-operation) Apple Pay platby. Následná zpracování transakce je nově řešeno tak, že umí obsloužit ověření transakce pomocí 3D Secure pro případ, že si vydavatel ověření vyžádá. 
 1. Změněné API metody využívají stejnou logiku a transakční flow jako OneClick, tj. doporučujeme implementovat Apple Pay a OneClick současně.
 
-Změny v ověřování karetních plateb nemají žádný dopad do platebních metod [mallpay](mallpay), [NEJsplátka](NEJsplátka) a [Platebního tlačítka ČSOB](Platební-tlačítko-ČSOB).
+Změny v ověřování karetních plateb nemají žádný dopad do platebních metod [Skip Pay](Skip-Pay), [NEJsplátka](NEJsplátka) a [Platebního tlačítka ČSOB](Platební-tlačítko-ČSOB).
 
 ***
 
@@ -76,7 +76,7 @@ Při nové implementaci doporučujeme vždy zvolit nejnovější dostupnou verzi
 | Google Pay |`googlepay/init`|–|–|–|–|–|✔️
 | Platba na míru |`payment/init`|–|–|–|–|✔️|✔️
 | NEJsplátka |`loan/init`|–|–|–|–|–|✔️
-| mallpay |`mallpay/init`|–|–|–|–|✔️|✔️
+| mallpay (resp. Skip Pay) |`mallpay/init`|–|–|–|–|✔️|✔️
 | Platební tlačítko ČSOB |`button/init`|–|–|–|✔️<sup>3</sup>|✔️|✔️
 | Zjištění stavu platby |`payment/status`|✔️|✔️|✔️|✔️|✔️|✔️
 | Odvolání transakce |`payment/reverse`|✔️|✔️|✔️|✔️|✔️|✔️
