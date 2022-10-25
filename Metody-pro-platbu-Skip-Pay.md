@@ -1,6 +1,5 @@
 ### Stručný přehled
 
-
 ℹ️ Z mallpay se od 6.10.2022 stalo Skip Pay. Kromě názvu zůstává vše beze změny. V eAPI části zde na wiki a v kódu API je však stále použito jako mallpay (názvy operací a parametry). Metody pro platbu mallpay (resp. Skip Pay) jsou i nadále plně funkční.
 
 Platební metoda Skip Pay používá API metody `mallpay/init` pro založení platby na bráně a `mallpay/logistics` pro předání stavu doručování zásilky na platební bránu. Zrušení platby lze provést pomocí metody `mallpay/cancel`, částečnou nebo úplnou vratku částky transakce lze provést pomocí metody `mallpay/refund`. Pro zjištění stavu platby slouží obecná API funkce `payment/status`.
