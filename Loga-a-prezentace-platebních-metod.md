@@ -1,6 +1,6 @@
 Na stránku košíku ve vašem e-shopu (případně do popisu platebních metod) umístěte loga platebních metod, které příjímáte. U platebních karet jsou to tzv. akceptační loga (“acceptance marks”) asociací Visa a Mastercard. 
 
-Peněženky Apple Pay, platební tlačítko ČSOB a mallpay mají vlastní loga a pravidla. Obecně platí, že žádné logo by nemělo být zobrazeno ve větší velikosti než ostatní loga. Použijete-li PNG ikony, nezvětšujte je. Potřebujete-li konkrétní velikost, vyrobte si ji z vektorových formátů nebo použijte SVG.
+Peněženky Apple Pay, platební tlačítko ČSOB a Skip Pay mají vlastní loga a pravidla. Obecně platí, že žádné logo by nemělo být zobrazeno ve větší velikosti než ostatní loga. Použijete-li PNG ikony, nezvětšujte je. Potřebujete-li konkrétní velikost, vyrobte si ji z vektorových formátů nebo použijte SVG.
 
 ## Platební karty (Visa, Mastercard)
 
@@ -27,11 +27,11 @@ Akceptační loga a pravidla pro prezentaci Apple Pay v e-shopu a mobilních apl
 * [Marketingová pravidla prezentace metody Apple Pay](https://developer.apple.com/apple-pay/marketing/)
 * [Vývojářská pravidla pro použití Apple Pay tlačítek (Human Interface Guidelines)](https://developer.apple.com/design/human-interface-guidelines/apple-pay/overview/buttons-and-marks/)
 
-## Platba mallpay
+## Platba Skip Pay
 
-[[img/shared/mallpay/mallpay-logo.png | height=50px]]
+[[img/shared/skip-pay/skip-pay-logo.png | height=50px]]
 
-Pravidla pro prezentaci platební metody a loga naleznete [ke stažení](https://mallpay.cz/files/materialy_pro_partnery.zip) na stránkách mallpay.
+Pravidla pro prezentaci platební metody a loga naleznete [ke stažení](https://skippay.cz/files/skippay_materialy_pro_partnery.zip) na stránkách Skip Pay.
 
 ## Google Pay
 
