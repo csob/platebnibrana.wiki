@@ -1,17 +1,20 @@
 ### Stručný přehled
 
-Platební metoda mallpay používá API metody `mallpay/init` pro založení platby na bráně a `mallpay/logistics` pro předání stavu doručování zásilky na platební bránu. Zrušení platby lze provést pomocí metody `mallpay/cancel`, částečnou nebo úplnou vratku částky transakce lze provést pomocí metody `mallpay/refund`. Pro zjištění stavu platby slouží obecná API funkce `payment/status`.
 
-Zpracování mallpay platby probíhá na platební bráně mallpay, tj. zákazník je z e-shopu přesměrován na mallpay. Parametry pro přesměrování jsou výsledkem volání `mallpay/init`. Pokud mallpay zákazníka již zná a ví, že pro konkrétní nákup není platba mallpay možná, bude volání `mallpay/init` zamítnuto, zákazník není obtěžován přesměrováním na mallpay bránu a obchodník může nabídnout alternativní způsoby platby.
+ℹ️ Z mallpay se od 6.10.2022 stalo Skip Pay. Kromě názvu zůstává vše beze změny. V eAPI části zde na wiki a v kódu API je však stále použito jako mallpay (názvy operací a parametry). Metody pro platbu mallpay (resp. Skip Pay) jsou i nadále plně funkční.
+
+Platební metoda Skip Pay používá API metody `mallpay/init` pro založení platby na bráně a `mallpay/logistics` pro předání stavu doručování zásilky na platební bránu. Zrušení platby lze provést pomocí metody `mallpay/cancel`, částečnou nebo úplnou vratku částky transakce lze provést pomocí metody `mallpay/refund`. Pro zjištění stavu platby slouží obecná API funkce `payment/status`.
+
+Zpracování Skip Pay platby probíhá na platební bráně Skip Pay, tj. zákazník je z e-shopu přesměrován na Skip Pay. Parametry pro přesměrování jsou výsledkem volání `mallpay/init`. Pokud Skip Pay zákazníka již zná a ví, že pro konkrétní nákup není platba Skip Pay možná, bude volání `mallpay/init` zamítnuto, zákazník není obtěžován přesměrováním na Skip Pay bránu a obchodník může nabídnout alternativní způsoby platby.
 
 |Metoda| Popis
 |---|---
-|[mallpay/init](Metody-pro-platbu-mallpay#mallpay-init-operation)|Založení Odložené platby na platební bráně pro mallpay@shop.
-|[mallpay/logistics](Metody-pro-platbu-mallpay#mallpay-logistics-operation)|Pomocí této operace obchodník předá údaje o doručení nebo odeslání zboží zákazníkovi, případně údaje o zrušených položkách objednávky.
-|[mallpay/cancel](Metody-pro-platbu-mallpay#mallpay-cancel-operation)|Pomocí této operace může obchodník zrušit Odloženou platbu.
-|[mallpay/refund](Metody-pro-platbu-mallpay#mallpay-refund-operation)|Provedení vratky u mallpay platby.
+|[mallpay/init](Metody-pro-platbu-Skip-Pay#mallpay-init-operation)|Založení Odložené platby na platební bráně pro mallpay@shop.
+|[mallpay/logistics](Metody-pro-platbu-Skip-Pay#mallpay-logistics-operation)|Pomocí této operace obchodník předá údaje o doručení nebo odeslání zboží zákazníkovi, případně údaje o zrušených položkách objednávky.
+|[mallpay/cancel](Metody-pro-platbu-Skip-Pay#mallpay-cancel-operation)|Pomocí této operace může obchodník zrušit Odloženou platbu.
+|[mallpay/refund](Metody-pro-platbu-Skip-Pay#mallpay-refund-operation)|Provedení vratky u Skip Pay platby.
 
-⚠️ Věnujte, prosím, pozornost zejména tomu, že metoda mallpay (na rozdíl od ostatních metod na platební bráně) používá téměř ve všech voláních identifikaci položek nákupu. 
+⚠️ Věnujte, prosím, pozornost zejména tomu, že metoda Skip Pay (na rozdíl od ostatních metod na platební bráně) používá téměř ve všech voláních identifikaci položek nákupu. 
 
 - Při zakládání platby (`mallpay/init`) je nutné identifikovat položky a zákazníka.
 - Při odesílání/doručování zboží (`mallpay/logistics`) je nutné identifikovat položky, kterých se odeslání, resp. doručení týká. 
@@ -21,22 +24,22 @@ Zpracování mallpay platby probíhá na platební bráně mallpay, tj. zákazn�
 --------
 ### <i class="icon-refresh"></i>Datové struktury <a name="mallpay-data-structures">&nbsp;</a>
 
-V rámci volání mallpay metod se používají následující základní datové struktury:
+V rámci volání Skip Pay metod se používají následující základní datové struktury:
 
-- [address](Metody-pro-platbu-mallpay#address) (Adresa)
-- [price](Metody-pro-platbu-mallpay#price) (Částka)
-- [vat](Metody-pro-platbu-mallpay#vat) (Daňová sazba a částka)
-- [order item](Metody-pro-platbu-mallpay#order-item) (Položka objednávky)
+- [address](Metody-pro-platbu-Skip-Pay#address) (Adresa)
+- [price](Metody-pro-platbu-Skip-Pay#price) (Částka)
+- [vat](Metody-pro-platbu-Skip-Pay#vat) (Daňová sazba a částka)
+- [order item](Metody-pro-platbu-Skip-Pay#order-item) (Položka objednávky)
 
 Z těchto částí se pro operaci `mallpay/init` seskládají složitější datové struktury:
 
-- [customer](Metody-pro-platbu-mallpay#customer) (Údaje o zákazníkovi)
-- [order](Metody-pro-platbu-mallpay#order) (Údaje o objednávce)
+- [customer](Metody-pro-platbu-Skip-Pay#customer) (Údaje o zákazníkovi)
+- [order](Metody-pro-platbu-Skip-Pay#order) (Údaje o objednávce)
 
 Kromě toho se v rámci operací `mallpay/logistics` a `mallpay/refund` odkazuje na položky objednávky pomocí datových struktur:
 
-- [item reference](Metody-pro-platbu-mallpay#item-reference) (Reference na položku objednávky)
-- [order reference](Metody-pro-platbu-mallpay#order-reference) (Reference objednávky)
+- [item reference](Metody-pro-platbu-Skip-Pay#item-reference) (Reference na položku objednávky)
+- [order reference](Metody-pro-platbu-Skip-Pay#order-reference) (Reference objednávky)
 
 V následující části je uveden přehled výše zmíněných **základních datových struktur** a jejich parametrů včetně příkladu plnění:
 
@@ -72,7 +75,7 @@ V následující části je uveden přehled výše zmíněných **základních d
 | Položka | Typ | Popis
 |---|---|---
 |**amount**|*Number*|Částka v setinách základní měny (např. `12590` odpovídá 125,90 Kč)
-|**currency**|*String*|Měna dle formátu ISO 4217; pro mallpay platební metodu povolena pouze `CZK`
+|**currency**|*String*|Měna dle formátu ISO 4217; pro Skip Pay platební metodu povolena pouze `CZK`
 
 ***Příklad vyplnění částky 125,90 Kč***
 ```JSON
@@ -88,7 +91,7 @@ V následující části je uveden přehled výše zmíněných **základních d
 | Položka | Typ | Popis
 |---|---|---
 |**amount**|*Number*|Částka daně v setinách základní měny (např. `5000` odpovídá 50,00 Kč)
-|**currency**|*String*|Měna dle formátu ISO 4217; pro mallpay platební metodu povolena pouze `CZK`
+|**currency**|*String*|Měna dle formátu ISO 4217; pro Skip Pay platební metodu povolena pouze `CZK`
 |**vatRate**|*Number*|Daňová sazba jako přirozené číslo (hodnota `15` odpovídá 15% sazbě)
 
 
@@ -106,19 +109,19 @@ V následující části je uveden přehled výše zmíněných **základních d
 
 | Položka | Typ | Popis
 |---|---|---
-|**code**|*String*|Kód položky (interní pro e-shop). Slouží pro lepší identifikaci položky v případě provádění následných operací (`mallpay/logistics`, `mallpay/refund`). Platební brána ani mallpay tento kód nevaliduje, max. délka 50 znaků
+|**code**|*String*|Kód položky (interní pro e-shop). Slouží pro lepší identifikaci položky v případě provádění následných operací (`mallpay/logistics`, `mallpay/refund`). Platební brána ani Skip Pay tento kód nevaliduje, max. délka 50 znaků
 |ean|*String*|Kód EAN, max. délka 15 znaků
 |**name**|*String*|Název položky, max. délka 200 znaků
 |type|*String*|Typ položky. Povolené hodnoty:<br/>`PHYSICAL` pro fyzické zboží, které zákazníkovi obchodník doručuje nebo si jej zákazník vyzvedává; <br/>`DISCOUNT` použijte, pokud uvádíte slevu jako samostatnou položku na faktuře; <br/>`DIGITAL` použijte pro digitální položky, například elektronické licence nebo média; <br/>`GIFT_CARD` použijte při prodeji dárkových karet; <br/>`STORE_CREDIT` použijte, pokud zákazníkovi prodáváte nebo dáváte dárkovou kartu použitelnou pouze ve vašem obchodě; <br/> `SALES_TAX` použijte, pokud uvádíte daně (např. DPH) jako samostatnou položku na faktuře (v českém prostředí se typicky nepoužije); <br/>`SHIPPING_FEE` použijte pro dopravné; <br/>`INSURANCE` použijte, pokud uvádíte pojištění jako samostatnou položku na faktuře; <br/>`FEE` použijte pro ostatní poplatky.
 |quantity|*Number*|Množství. Pokud je prázdné, odpovídá hodnotě 1.
-|variant|*String*|Varianta produktu (například barva, velikost balení, velikost paměti apod.) - pro *iPhone 7* se jedná o "64 GB Space gray" (zákazníkovi se v systému mallpay nikde nezobrazuje), max. délka 50 znaků
+|variant|*String*|Varianta produktu (například barva, velikost balení, velikost paměti apod.) - pro *iPhone 7* se jedná o "64 GB Space gray" (zákazníkovi se v systému Skip Pay nikde nezobrazuje), max. délka 50 znaků
 |description|*String*|Krátký popisek produktu, max. délka 100 znaků
 |producer|*String*|Výrobce, max. délka 50 znaků
-|categories|*Array*|Seznam kategorií, do kterých lze položku zařadit (může odpovídat kategoriím v e-shopu, zákazníkovi se v systému mallpay nikde nezobrazuje).
-|unitPrice|*Object*|Jednotková cena jednoho kusu položky, [viz datová struktura price](Metody-pro-platbu-mallpay#price), uvedená jako cena včetně daně (DPH). Daň se vyčísluje v samostatném parametru `unitVat`.
-|unitVat|*Object*|Jednotková daň za jeden kus položky, [viz datová struktura vat](Metody-pro-platbu-mallpay#vat)
-|**totalPrice**|*Object*|Celková cena položky, [viz datová struktura price](Metody-pro-platbu-mallpay#price), uvedená jako celková cena za nakupovaný počet kusů položky včetně daně (DPH). Daň se vyčísluje v samostatném parametru `totalVat`.
-|**totalVat**|*Object*|Celková daň za nakupovaný počet kusů položky, [viz datová struktura vat](Metody-pro-platbu-mallpay#vat).
+|categories|*Array*|Seznam kategorií, do kterých lze položku zařadit (může odpovídat kategoriím v e-shopu, zákazníkovi se v systému Skip Pay nikde nezobrazuje).
+|unitPrice|*Object*|Jednotková cena jednoho kusu položky, [viz datová struktura price](Metody-pro-platbu-Skip-Pay#price), uvedená jako cena včetně daně (DPH). Daň se vyčísluje v samostatném parametru `unitVat`.
+|unitVat|*Object*|Jednotková daň za jeden kus položky, [viz datová struktura vat](Metody-pro-platbu-Skip-Pay#vat)
+|**totalPrice**|*Object*|Celková cena položky, [viz datová struktura price](Metody-pro-platbu-Skip-Pay#price), uvedená jako celková cena za nakupovaný počet kusů položky včetně daně (DPH). Daň se vyčísluje v samostatném parametru `totalVat`.
+|**totalVat**|*Object*|Celková daň za nakupovaný počet kusů položky, [viz datová struktura vat](Metody-pro-platbu-Skip-Pay#vat).
 |productUrl|*String*|URL odpovídající popisu položky v e-shopu, max. délka 250 znaků 
 
 
@@ -180,13 +183,14 @@ V následující části je uveden přehled výše zmíněných **složitější
 
 | Položka | Typ | Popis
 |---|---|---
-|**totalPrice**|*Object*|Celková cena včetně DPH, tuto částku obdrží obchodník na účet, popis [viz datová struktura Price](Metody-pro-platbu-mallpay#price).
-|**totalVat**|*Array*|Rozpad celkové ceny na jednu nebo více daňových sazeb, popis [viz datová struktura vat](Metody-pro-platbu-mallpay#vat).
+|**totalPrice**|*Object*|Celková cena včetně DPH, tuto částku obdrží obchodník na účet, popis [viz datová struktura Price](Metody-pro-platbu-Skip-Pay#price).
+|**totalVat**|*Array*|Rozpad celkové ceny na jednu nebo více daňových sazeb, popis [viz datová struktura vat](Metody-pro-platbu-Skip-Pay#vat).
 |addresses|*Array*|Seznam adres. Od verze 1.9 je fakturační adresa (typ `BILLING`) i doručovací adresa (typ `DELIVERY`) nepovinná. Doporučujeme vyplňovat fakturační adresu a zasílat navíc doručovací adresu (pokud je odlišná od fakturační).
 |deliveryType|*String*|Typ doručení. V případě hodnoty `DELIVERY_CARRIER` je možné doručení upřesnit v parametru `carrierId` nebo `carrierCustom`.<br/>Povolené hodnoty:<br/>`DELIVERY_CARRIER` (zaslání dopravcem na adresu specifikovanou zákazníkem)<br/>`PERSONAL_BRANCH` (osobní vyzvednutí na provozovně e-shopu)<br/>`PERSONAL_PARTNER` (osobní vyzvednutí na provozovně distribučního partnera e-shopu)<br/>`ONLINE` (elektronické doručení - např. pro elektronické licence, dárkové karty apod.)
 |carrierId|*String*|Identifikace dopravce, povolené hodnoty:<br/>`CZ_POST_HAND`<br/>`CZ_POST_OFFICE`<br/>`CZ_POST_OTHER`<br/>`PPL`<br/>`DPD`<br/>`GEIS`<br/>`IN_TIME`<br/>`TOP_TRANS`<br/>`GEBRUDER_WEISS`<br/>`LOCAL_COURIER`<br/>`TNT`<br/>`GLS`<br/>`HDS_COMFORT`<br/>`HDS_STANDARD`<br/>`MALL_DEPOSIT`. 
 |carrierCustom|*String*|Upřesnění dopravce v případě, že jej nelze specifikovat pomocí `carrierId`.
-|**items**|*Array*|Položky objednávky, popis [viz datová struktura order item](Metody-pro-platbu-mallpay#order-item).
+|**items**|*Array*|Položky objednávky, popis [viz datová struktura order item](Metody-pro-platbu-Skip-Pay#order-item).
+
 
 Počet položek objednávky není neomezený. Platí, že celková délka struktury *order* serializovaná jako JSON nesmí překročit 4000 znaků.
 
@@ -278,7 +282,7 @@ V následující části je uveden přehled výše zmíněných **datových stru
 >#### **Datová struktura item reference (Reference na položku objednávky)** <a name="item-reference">&nbsp;</a>
 
 Tato datová struktura se použije pro předání reference na doručené, odeslané nebo zrušené položky objednávky v rámci volání `mallpay/logistics` anebo pro předání reference na vrácené položky objednávky v rámci volání `mallpay/refund`.
-Pozor! Do datové struktury reference na položku objednávky je nutné uvádět stejné parametry položky (`code`, `ean`, `name`, `type`) jako při zakládání objednávky v datové struktuře `OrderItem` ve volání `mallpay/init`. Pokud nebudou stejné, neprojdou v systému mallpay validace. 
+Pozor! Do datové struktury reference na položku objednávky je nutné uvádět stejné parametry položky (`code`, `ean`, `name`, `type`) jako při zakládání objednávky v datové struktuře `OrderItem` ve volání `mallpay/init`. Pokud nebudou stejné, neprojdou v systému Skip Pay validace. 
 
 | Položka | Typ | Popis
 |---|---|---
@@ -303,9 +307,9 @@ Tato datová struktura se použije v rámci volání `mallpay/logistics` pro př
 
 | Položka | Typ | Popis
 |---|---|---
-|**totalPrice**|*Object*|Celková cena včetně DPH, popis [viz datová struktura price](Metody-pro-platbu-mallpay#price).
-|**totalVat**|*Array*|Daňová sazba, popis [viz datová struktura vat](Metody-pro-platbu-mallpay#vat).
-|**items**|*Array*|Pole objektů typu "reference na položku objednávky", kterými obchodník odkazuje na položky objednávky, popis [viz datová struktura item reference](Metody-pro-platbu-mallpay#item-reference).
+|**totalPrice**|*Object*|Celková cena včetně DPH, popis [viz datová struktura price](Metody-pro-platbu-Skip-Pay#price).
+|**totalVat**|*Array*|Daňová sazba, popis [viz datová struktura vat](Metody-pro-platbu-Skip-Pay#vat).
+|**items**|*Array*|Pole objektů typu "reference na položku objednávky", kterými obchodník odkazuje na položky objednávky, popis [viz datová struktura item reference](Metody-pro-platbu-Skip-Pay#item-reference).
 
 ***Příklad vyplnění reference objednávky:***
 ```JSON
@@ -331,15 +335,15 @@ Tato datová struktura se použije v rámci volání `mallpay/logistics` pro př
 
 ```POST https://api.platebnibrana.csob.cz/api/v1.9/mallpay/init```
 
-Operace založí Odloženou platbu (mallpay@shop). Do systému mallpay předá platební brána údaje o zákazníkovi a objednávce. Systém mallpay provede prvotní ověření zákazníka (tzv. pre-check), a pokud je platba pro daného zákazníka možná, je výsledkem této operace zejména URL pro přesměrování do mallpay.
+Operace založí Odloženou platbu (mallpay@shop). Do systému Skip Pay předá platební brána údaje o zákazníkovi a objednávce. Systém Skip Pay provede prvotní ověření zákazníka (tzv. pre-check), a pokud je platba pro daného zákazníka možná, je výsledkem této operace zejména URL pro přesměrování do Skip Pay.
 
 | Položka | Typ | Popis
 |---|---|---
 |**merchantId**	|*String*|ID obchodníka přiřazené platební bránou.
 |**orderNo**	|*String*|Referenční číslo objednávky využívané pro párování plateb, které bude uvedeno také na výpisu z banky. Numerická hodnota, maximální délka 10 číslic.
-|**customer**|*Object*	|Údaje o zákazníkovi, které budou použity pro vyřízení Odložené platby u mallpay. Popis parametrů [viz datová struktura customer](Metody-pro-platbu-mallpay#customer).
-|**order**|*Object*	|Údaje o objednávce, které budou použity pro vyřízení Odložené platby u mallpay. Popis parametrů [viz datová struktura order](Metody-pro-platbu-mallpay#order).
-|**agreeTC**|*Boolean*|Souhlas zákazníka s obchodními podmínkami mallpay. Povolené hodnoty: `true`, `false`. Podmínky není nutné na e-shopu zobrazovat - v takovém případě pošlete prosím `false` a odsouhlasení podmínek si zajistí systém mallpay. Pokud budete podmínky zobrazovat, není nutný souhlas ve smyslu zaškrtnutí checkboxu. Jedná se o informovaný souhlas, který stačí zobrazit.
+|**customer**|*Object*	|Údaje o zákazníkovi, které budou použity pro vyřízení Odložené platby u Skip Pay. Popis parametrů [viz datová struktura customer](Metody-pro-platbu-Skip-Pay#customer).
+|**order**|*Object*	|Údaje o objednávce, které budou použity pro vyřízení Odložené platby u Skip Pay. Popis parametrů [viz datová struktura order](Metody-pro-platbu-Skip-Pay#order).
+|**agreeTC**|*Boolean*|Souhlas zákazníka s obchodními podmínkami Skip Pay. Povolené hodnoty: `true`, `false`. Podmínky není nutné na e-shopu zobrazovat - v takovém případě pošlete prosím `false` a odsouhlasení podmínek si zajistí systém Skip Pay. Pokud budete podmínky zobrazovat, není nutný souhlas ve smyslu zaškrtnutí checkboxu. Jedná se o informovaný souhlas, který stačí zobrazit.
 |**dttm**|String|Datum a čas odeslání požadavku ve formátu `YYYYMMDDHHMMSS`.
 |**clientIp**|String|IP adresa zákazníka (jeho prohlížeče) přistupujícího na e-shop obchodníka, formát ipv4 nebo ipv6.
 |**returnUrl**	|*String*|URL adresa, na kterou bude klient přesměrován zpět do e-shopu v případě zrušení platby zákazníkem. Maximální délka 300 znaků. Při přesměrování zpět na e-shop se předává stejná [sada parametrů](Základní-metody#eshop-return-params) jako v případě návratu z platební brány při platbě kartou.
@@ -416,7 +420,7 @@ Operace založí Odloženou platbu (mallpay@shop). Do systému mallpay předá p
 |**resultCode**|*Number*|Výsledek operace, [viz výčet](Volání-rozhraní-eAPI#operation-return-code).
 |**resultMessage**|*String*|Textový popis výsledku operace.
 |paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](Průběh-platby#trx-life-cycle).
-|mallpayUrl|*String*|URL pro přesměrování zákazníka na mallpay, vyplněno v případě, že `resultCode` je `0` .
+|mallpayUrl|*String*|URL pro přesměrování zákazníka na Skip Pay, vyplněno v případě, že `resultCode` je `0` .
 |**signature**|*String*|Podpis odpovědi, kódováno v BASE64.
 
 ***Příklad návratových hodnot pro mallpay/init -- úspěšně založená platby:***
@@ -451,7 +455,7 @@ Operace založí Odloženou platbu (mallpay@shop). Do systému mallpay předá p
 
 ```PUT https://api.platebnibrana.csob.cz/api/v1.9/mallpay/logistics```
 
-Pomocí této operace obchodník předá údaje o doručení nebo odeslání (dle smluvního nastavení s mallpay) jednotlivých položek objednávky zákazníkovi. Pokud obchodník neodeslal / nedodal všechny původní položky objednávky (předané na platební bránu v operaci [mallpay/init](Metody-pro-platbu-mallpay#mallpay-init-operation), je nutné tyto položky uvést ve zrušených položkách.
+Pomocí této operace obchodník předá údaje o doručení nebo odeslání (dle smluvního nastavení se Skip Pay) jednotlivých položek objednávky zákazníkovi. Pokud obchodník neodeslal / nedodal všechny původní položky objednávky (předané na platební bránu v operaci [mallpay/init](Metody-pro-platbu-Skip-Pay#mallpay-init-operation), je nutné tyto položky uvést ve zrušených položkách.
 
 | Položka | Typ | Popis
 |---|---|---
@@ -459,8 +463,8 @@ Pomocí této operace obchodník předá údaje o doručení nebo odeslání (dl
 |**payId**		|*String*|PayID platby.
 |**event**		|*String*|Způsob předání zboží, povolené hodnoty: `delivered`, `sent`.
 |**date**		|*String*|Datum doručení nebo odeslání zboží, formát `YYYYMMDD`.
-|**fulfilled** 	|*Object*|Údaje o doručených/odeslaných položkách objednávky včetně celkové částky a rozpadu daňových sazeb, popis [viz datová struktura order reference](Metody-pro-platbu-mallpay#order-reference).
-|cancelled      |*Object*|Údaje o zrušených položkách objednávky včetně celkové částky a rozpadu daňových sazeb, popis [viz datová struktura order reference](Metody-pro-platbu-mallpay#order-reference), vyplněno v případě zrušených položek objednávky u mallpay.
+|**fulfilled** 	|*Object*|Údaje o doručených/odeslaných položkách objednávky včetně celkové částky a rozpadu daňových sazeb, popis [viz datová struktura order reference](Metody-pro-platbu-Skip-Pay#order-reference).
+|cancelled      |*Object*|Údaje o zrušených položkách objednávky včetně celkové částky a rozpadu daňových sazeb, popis [viz datová struktura order reference](Metody-pro-platbu-Skip-Pay#order-reference), vyplněno v případě zrušených položek objednávky u Skip Pay.
 |deliveryTrackingNumber|*String*|Sledovací číslo u dopravce.
 |**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu `YYYYMMDDHHMMSS`.
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64.
@@ -500,7 +504,7 @@ Pomocí této operace obchodník předá údaje o doručení nebo odeslání (dl
 |**resultCode**|*Number*|Výsledek operace, [viz výčet](Volání-rozhraní-eAPI#operation-return-code).
 |**resultMessage**|*String*|Textový popis výsledku operace.
 |paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](Průběh-platby#trx-life-cycle).
-|statusDetail|*String*|Detailní stav platby (tzv. [mikrostav](Průběh-platby#status-detail), obsahuje například důvod zamítnutí platby, možné hodnoty viz [číselník](Metody-pro-platbu-mallpay#status-detail).
+|statusDetail|*String*|Detailní stav platby (tzv. [mikrostav](Průběh-platby#status-detail)), obsahuje například důvod zamítnutí platby, možné hodnoty viz [číselník](Metody-pro-platbu-Skip-Pay#status-detail).
 |**signature**|*String*|Podpis odpovědi, kódováno v BASE64.
 
 
@@ -529,7 +533,7 @@ Pomocí této operace provede obchodník zrušení Odložené platby, ve vstupn�
 |---|---|---
 |**merchantId** |*String*|ID obchodníka přiřazené platební bránou.
 |**payId**    |*String*|PayID platby.
-|**reason**   |*String*|Důvod zrušení platby obchodníkem, povolené hodnoty:<br/> `aborted` pro zrušenou objednávku zákazníkem; <br/>`other_payment` pro situaci, kdy se zákazník rozhodl změnit způsob platby; <br/>`undeliverable` pro případ, že objednávka byla zrušena z důvodu nedoručitelnosti (např. nevyzvednutý balík); <br/>`unavailable` pro případ zrušení objednávky z důvodu nedostupnosti zboží; <br/> `abandoned` pro případ nedokončení objednávky zákazníkem (pouze pokud e-shop vyžaduje další kroky k dokončení objednávky po potvrzení mallpay platby); <br/>`changed` pro případ, že zákazník změnil objednávku a ta z toho důvodu zanikla; <br/>`unprocessed` pro ostatní důvody na straně e-shopu, které vedly k nemožnosti dokončit/naplnit objednávku.
+|**reason**   |*String*|Důvod zrušení platby obchodníkem, povolené hodnoty:<br/> `aborted` pro zrušenou objednávku zákazníkem; <br/>`other_payment` pro situaci, kdy se zákazník rozhodl změnit způsob platby; <br/>`undeliverable` pro případ, že objednávka byla zrušena z důvodu nedoručitelnosti (např. nevyzvednutý balík); <br/>`unavailable` pro případ zrušení objednávky z důvodu nedostupnosti zboží; <br/> `abandoned` pro případ nedokončení objednávky zákazníkem (pouze pokud e-shop vyžaduje další kroky k dokončení objednávky po potvrzení Skip Pay platby); <br/>`changed` pro případ, že zákazník změnil objednávku a ta z toho důvodu zanikla; <br/>`unprocessed` pro ostatní důvody na straně e-shopu, které vedly k nemožnosti dokončit/naplnit objednávku.
 |**dttm**   |*String*|Datum a čas odeslání požadavku ve formátu `YYYYMMDDHHMMSS`.
 |**signature**  |*String*|Podpis požadavku, kódováno v BASE64.
 
@@ -555,7 +559,7 @@ Pomocí této operace provede obchodník zrušení Odložené platby, ve vstupn�
 |**resultCode**|*Number*|Výsledek operace, [viz výčet](Volání-rozhraní-eAPI#operation-return-code).
 |**resultMessage**|*String*|Textový popis výsledku operace.
 |paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](Průběh-platby#trx-life-cycle).
-|statusDetail|*String*|Detailní stav platby (tzv. [mikrostav](Průběh-platby#status-detail), obsahuje například důvod zamítnutí platby, možné hodnoty viz [číselník](Metody-pro-platbu-mallpay#status-detail).
+|statusDetail|*String*|Detailní stav platby (tzv. [mikrostav](Průběh-platby#status-detail)), obsahuje například důvod zamítnutí platby, možné hodnoty viz [číselník](Metody-pro-platbu-Skip-Pay#status-detail).
 |**signature**|*String*|Podpis odpovědi, kódováno v BASE64.
 
 
@@ -586,7 +590,7 @@ Voláním operace je zažádáno o návrat prostředků nazpět plátci. Aplikuj
 |**payId**		|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci `mallpay/init`).
 |**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu `YYYYMMDDHHMMSS`.
 |amount		|*Number*|Požadovaná částka pro částečnou vratku v setinách základní měny; pro úplnou vratku nepovinné.
-|**refundedItems**|*Array*|Údaje o vrácených položkách objednávky, popis [viz datová struktura item reference](Metody-pro-platbu-mallpay#item-reference); povinné pro částečnou i úplnou vratku. Suma cen vracených položek musí odpovídat parametru `amount`.
+|**refundedItems**|*Array*|Údaje o vrácených položkách objednávky, popis [viz datová struktura item reference](Metody-pro-platbu-Skip-Pay#item-reference); povinné pro částečnou i úplnou vratku. Suma cen vracených položek musí odpovídat parametru `amount`.
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64.
 
 ------
@@ -616,7 +620,7 @@ Voláním operace je zažádáno o návrat prostředků nazpět plátci. Aplikuj
 |**resultCode**|*Number*|Výsledek operace, [viz výčet](Volání-rozhraní-eAPI#operation-return-code).
 |**resultMessage**|*String*|Textový popis výsledku operace.
 |paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](Průběh-platby#trx-life-cycle).
-|statusDetail|*String*|Detailní stav platby (tzv. [mikrostav](Průběh-platby#status-detail), obsahuje například důvod zamítnutí platby, možné hodnoty viz [číselník](Metody-pro-platbu-mallpay#status-detail).
+|statusDetail|*String*|Detailní stav platby (tzv. [mikrostav](Průběh-platby#status-detail)), obsahuje například důvod zamítnutí platby, možné hodnoty viz [číselník](Metody-pro-platbu-Skip-Pay#status-detail).
 |**signature**|*String*|Podpis odpovědi, kódováno v BASE64.
 
 
@@ -636,13 +640,13 @@ Zpracování u této operace je asynchronní, parametr `paymentStatus` v návrat
 ```
 
 
-## Mikrostavy platební metody mallpay <a name="status-detail">&nbsp;</a>
+## Mikrostavy platební metody Skip Pay <a name="status-detail">&nbsp;</a>
 
-Platební metoda mallpay podporuje [mikrostavy](Průběh-platby#status-detail) pouze ve stavech 3, 6 a 10.
+Platební metoda Skip Pay podporuje [mikrostavy](Průběh-platby#status-detail) pouze ve stavech 3, 6 a 10.
 
-### Mikrostavy mallpay | stav 3 "platba zrušena"
+### Mikrostavy Skip Pay | stav 3 "platba zrušena"
 
-Pro platby zrušené obchodníkem (poté, co zavolal operaci [`mallpay/cancel`](Metody-pro-platbu-mallpay#mallpay-cancel-operation)) rozlišuje platební brána následující mikrostavy:
+Pro platby zrušené obchodníkem (poté, co zavolal operaci [`mallpay/cancel`](Metody-pro-platbu-Skip-Pay#mallpay-cancel-operation)) rozlišuje platební brána následující mikrostavy:
 
 | statusDetail | popis
 |---|---
@@ -654,17 +658,17 @@ Pro platby zrušené obchodníkem (poté, co zavolal operaci [`mallpay/cancel`](
 |`canceled.changed#mallpay`|objednávka byla změněna a zanikla
 |`canceled.unprocessed#mallpay`|jinak nezpracovaná objednávka
 
-### Mikrostavy mallpay | stav 6 "platba zamítnuta"
+### Mikrostavy Skip Pay | stav 6 "platba zamítnuta"
 
 Pro zamítnuté platby rozlišuje platební brána následující mikrostavy:
 
 | statusDetail | popis
 |---|---
 |`declined.abandoned#mallpay`|opuštěno v žádosti – timeout payId
-|`declined.rejected#mallpay`|obecné zamítnutí – zamítnutí žádosti v mallpay
+|`declined.rejected#mallpay`|obecné zamítnutí – zamítnutí žádosti ve Skip Pay
 |`declined.shipping_timeout#mallpay`|obchodník nepředal logistický stav v limitu
 
-### Mikrostavy mallpay | stav 10 "platba vrácena"
+### Mikrostavy Skip Pay | stav 10 "platba vrácena"
 
 Pro platby, u nichž došlo k vratce, rozlišuje platební brána následující mikrostavy:
 
