@@ -13,7 +13,7 @@
 1. [Google Pay](Google-Pay)
 1. [Zaúčtování platby kartou na menší částku](Zaúčtování-platby-kartou-na-menší-částku)
 1. [Platební tlačítko ČSOB](Platební-tlačítko-ČSOB)
-1. [Platba Skip Pay](Skip-Pay)
+1. [Platba mallpay](mallpay)
 1. [NEJsplátka](NEJsplátka)
 
 ### :microscope: eAPI 1.9
@@ -25,7 +25,7 @@
 1. [Metody pro Apple Pay](Metody-pro-Apple-Pay)
 1. [Metody pro Google Pay](Metody-pro-Google-Pay)
 1. [Metody pro platební tlačítko](Metody-pro-platební-tlačítko)
-1. [Metody pro platbu Skip Pay](Metody-pro-platbu-Skip-Pay)
+1. [Metody pro platbu mallpay](Metody-pro-platbu-mallpay)
 1. [Metody pro NEJsplátku](Metody-pro-NEJsplátku)
 1. [Dodatečná data o nákupu](Dodatečná-data-o-nákupu)
 
