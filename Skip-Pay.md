@@ -1,4 +1,4 @@
-[[img/shared/skip-pay/skip-pay-logo.png | height=80px]]
+[[img/shared/skip-pay/skip-pay-logo.png | height=70px]]
 
 ℹ️ Z mallpay se od 6.10.2022 stalo Skip Pay. Kromě názvu zůstává vše beze změny. V eAPI části zde na wiki a v kódu API je však stále použito jako mallpay (názvy operací a parametry). Metody pro platbu mallpay (resp. Skip Pay) jsou i nadále plně funkční.
 
