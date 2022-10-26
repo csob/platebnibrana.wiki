@@ -31,7 +31,7 @@ Akceptační loga a pravidla pro prezentaci Apple Pay v e-shopu a mobilních apl
 
 [[img/shared/skip-pay/skip-pay-logo.png | height=50px]]
 
-Pravidla pro prezentaci platební metody a loga naleznete [ke stažení](https://skippay.cz/files/skippay_materialy_pro_partnery.zip) na stránkách Skip Pay.
+Pravidla pro prezentaci platební metody a loga naleznete [ke stažení](https://skippay.cz/files/Skippay_Materialy_pro_partnery.zip) na stránkách Skip Pay.
 
 ## Google Pay
 
