@@ -39,7 +39,7 @@ Obchodník průběžně zjišťuje stav platby pomocí volání operace `payment
 |payOperation|*String*|Typ platební operace. Povolené hodnoty: `payment`, `oneclickPayment`, `customPayment`. Od verze 1.9 nepovinný parametr, defaultní hodnota: `payment`.
 |payMethod	|*String*|Typ implicitní platební metody, která bude nabídnuta zákazníkovi. Povolené hodnoty:  `card` = platba kartou, `card#LVP` = platba kartou s indikací _low value payment_ (výjimka ze silného ověření pro platby nízkých částek). Od verze 1.9 nepovinný parametr, defaultní hodnota: `card`.
 |**totalAmount**|*Number*|Celková cena v setinách základní měny. Tato hodnota bude zobrazena na platební bráně jako celková částka k zaplacení.
-|**currency**	|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`, `RON`, `NOK`, `SEK`.
+|**currency**	|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `RON`, `NOK`, `SEK`.
 |closePayment|*Boolean*|Indikuje, zda má být platba automaticky zahrnuta do uzávěrky a proplacena. Povolené hodnoty: `true` / `false`. Od verze 1.9 nepovinný parametr, defaultní hodnota: `true`.
 |**returnUrl**	|*String*|URL adresa, na kterou bude klient přesměrován zpět do e-shopu po dokončení platby. Maximální délka 300 znaků. Specifikace [návratových hodnot](Základní-metody#eshop-return-params) je popsána níže.
 |**returnMethod**	|*String*|Metoda návratu na URL adresu e-shopu. Povolené hodnoty `POST`, `GET`. Doporučená metoda je `POST`.
@@ -621,7 +621,3 @@ Operace pro zjištění informace o uloženém zákazníkovi.
   "signature":"base64-encoded-response-signature",
  }
 ```
-
-
-
-
