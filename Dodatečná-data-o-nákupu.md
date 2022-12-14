@@ -1,5 +1,6 @@
 **Tučně** uvedené parametry jsou pro volání povinné.
 
+
 Upozornění: u všech parametrů typu *String* je prováděna následující validace: hodnota nesmí začínat nebo končit *whitespace* znakem (mezerou, tabulátorem, koncem řádku). Pokud jej obsahuje, vrací se v odpovědi
 
 ```
@@ -117,8 +118,8 @@ Adresa objednávky.
 
 | Položka | Typ | Popis
 |---|---|---
-|totalAmount |*Number*|Celková suma hodnot dárkových, nebo předplacených karet v setinách základní měny, které jsou obsaženy v nákupu v dané měně. 
-|currency|*String*|Měna vztahující se k `order.giftcards.totalAmount`. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`, `RON`, `NOK`, `SEK`.
+|totalAmount |*Number*|Celková suma hodnot dárkových, nebo předplacených karet v setinách základní měny, které jsou obsaženy v nákupu v dané měně.
+|currency|*String*|Měna vztahující se k `order.giftcards.totalAmount`. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `RON`, `NOK`, `SEK`.
 |quantity|*Number*|Celkový počet dárkových karet v nákupu. Nastavte hodnotu v rozmezí 1 až 99.
 
 ------
