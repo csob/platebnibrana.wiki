@@ -4,7 +4,7 @@ Ano, příchozí platby budou připisovány na váš EUR účet, nebo konvertov�
 
 ### V jakých měnách je možné přijímat platby?
 
-Na platební bráně můžete momentálně přijímat platby v českých korunách (CZK), eurech (EUR), amerických dolarech (USD), britských librách (GBP), forintech (HUF), polských zlotých (PLN), chorvatských kunách (HRK), rumunských nových lei (RON), norských korunách (NOK) a švédských korunách (SEK).
+Na platební bráně můžete momentálně přijímat platby v českých korunách (CZK), eurech (EUR), amerických dolarech (USD), britských librách (GBP), forintech (HUF), polských zlotých (PLN), rumunských nových lei (RON), norských korunách (NOK) a švédských korunách (SEK).
 Měny a účty jsou nastaveny ve Smlouvě o akceptaci platebních karet. Chcete-li změnit smlouvu, nebo nastavení služeb, kontaktujte prosím akceptacekaret@csob.cz.
 
 ### Jak jsou online platby zabezpečeny?
