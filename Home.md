@@ -47,8 +47,9 @@ NEJsplátka je poskytována ve spolupráci s [Ušetřeno.cz](www.usetreno.cz).
 
 ### Omezení podpory hlášení tržeb EET
 
-API ve verzi 1.9 již nepodporuje rozšíření pro EET. Ve verzi 1.6, 1.7 a 1.8 zůstává EET podporováno. Chcete-li nadále používat platební bránu pro hlášení do EET, použijte, prosím, API ve verzi 1.8.
-
+V souladu s rozhodnutím vlády ČR o zrušení EET dojde v dohledné době k plnému omezení EET funkčnosti na naší platební bráně. Na eAPI verzi 1.9 již není EET rozšíření podporováno, na starších verzích eAPI (verze 1.6, 1.7, 1.8) podporu ukončíme po vydání finálního vládního rozhodnutí.
+ 
+Na upřesnění termínu pracujeme – dle vládního vyjádření očekáváme, že služba bude odstavena k 31.12.2022.  
 
 ## Podporované verze API
 
