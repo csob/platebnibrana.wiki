@@ -114,7 +114,7 @@ Viz také popis platební metody [Apple Pay](Apple-Pay).
 |**dttm**|String|Datum a čas odeslání požadavku ve formátu `YYYYMMDDHHMMSS`.
 |**clientIp**|String|IP adresa zákazníka (jeho browseru) přistupující na e-shop obchodníka, formát ipv4 nebo ipv6.
 |**totalAmount**|*Number*|Celková cena v setinách základní měny. Tato hodnota bude zobrazena na platební bráně jako celková částka k zaplacení.
-|**currency**	|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`, `RON`, `NOK`, `SEK`.
+|**currency**	|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `RON`, `NOK`, `SEK`.
 |closePayment|*Boolean*|Indikuje, zda má být platba automaticky zahrnuta do uzávěrky a proplacena. Povolené hodnoty: `true` / `false`. Od verze 1.9 nepovinný parametr, defaultní hodnota: `true`.
 |**payload**|*String*|Data ve formátu JSON přijatá obchodníkem z Apple Pay (atribut `paymentData` v přijatých [datech](Apple-Pay#implementace-endpointu-pro-posl%C3%A1n%C3%AD-autoriza%C4%8Dn%C3%ADho-po%C5%BEadavku) od Apple Pay). Obchodník kóduje jako BASE64 a následně předává v parametru `payload`.
 |**returnUrl** |*String*|URL adresa, na kterou bude klient přesměrován zpět do e-shopu po dokončení platby v případě, že u platby je vyžadováno potvrzení v rámci ověření platby. Maximální délka 300 znaků. Při přesměrování zpět na e-shop se předává stejná [sada parametrů](Základní-metody#eshop-return-params) jako v případě návratu z platební brány při platbě kartou.
@@ -372,7 +372,3 @@ Operace spustí zpracování Apple Pay platby.
 Výsledek ověření a následné autorizace je potřeba zjistit následným voláním `payment/status`. Doba zpracování se může lišit v závislosti na tom, zda je vyžadováno potvrzení platby v rámci jejího ověření: 
 - pokud potvrzení není vyžadováno, je doporučená doba volání je 2-3 vteřiny po volání `applepay/process`, pokud je stav platby stále `2` (platba probíhá), doporučujeme periodicky volat v intervalu 5 vteřin (celková doba autorizace závisí na zpracování požadavku v systémech VISA/MC a může být v nejhorším případě až 60 vteřin).
 - pokud je potvrzení vyžadováno, může trvat řádově minuty, než je zákazníkem platba potvrzena a vydavatel karty dokončí ověření. V tomto případě doporučujeme volat `payment/status` periodicky v delším intervalu např. 30 vteřin.
-
-
-
-
