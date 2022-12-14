@@ -9,7 +9,7 @@
 
 Následující schéma zachycuje průběh Google Pay platby:
 
-[[img/cs_CZ/googlepay-at-shop-highlevel-cz.png | height=850px]]
+[[img/cs_CZ/googlepay-at-shop-highlevel-cz.png | height=484px]]
 
 Zákazník platí na e-shopu svou objednávku. Obchodník zobrazuje zákazníkovi možnost zaplatit pomocí Google Pay platby, přičemž parametry pro inicializaci získává pomocí volání operace `googlepay/echo` (0).
 
@@ -29,7 +29,7 @@ Obchodník průběžně zjišťuje stav platby pomocí volání operace `payment
 **Tučně** uvedené parametry jsou pro volání povinné.
 
 --------
-### <i class="icon-refresh"></i> Metoda `googlepay/echo` <a name="googlepay-echo-operation">&nbsp;</a>
+### <i class="icon-refresh"></i>Metoda `googlepay/echo` <a name="googlepay-echo-operation">&nbsp;</a>
 
 ```POST https://api.platebnibrana.csob.cz/api/v1.9/googlepay/echo```
 
@@ -397,7 +397,7 @@ Operace provede založení Google Pay platby pro googlepay@shop, volá se po zí
 |**dttm**|String|Datum a čas odeslání požadavku ve formátu `YYYYMMDDHHMMSS`.
 |**clientIp**|String|IP adresa zákazníka (jeho browseru) přistupující na e-shop obchodníka, formát ipv4 nebo ipv6.
 |**totalAmount**|*Number*|Celková cena v setinách základní měny. Obchodník může nastavit celkovou cenu, která reflektuje způsob dopravy na základě adresy získané z Google Pay apod. Tato hodnota bude poslána do autorizace na platební bráně jako finální celková částka k zaplacení. Cena musí být stejná nebo menší jak částka autentizovaná držitelem karty v Google Pay.
-|**currency**	|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`, `RON`, `NOK`, `SEK`.
+|**currency**	|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `RON`, `NOK`, `SEK`.
 |closePayment|*Boolean*|Indikuje, zda má být platba automaticky zahrnuta do uzávěrky a proplacena. Povolené hodnoty: `true` / `false`. Od verze 1.9 nepovinný parametr, defaultní hodnota: `true`.
 |**payload**|*String*|Data ve formátu JSON přijatá obchodníkem v e-shopu v rámci Google Pay obchodník kóduje jako BASE64 a následně předává v parametru payload. Payment data obsahují Google Pay Payment Token potřebný pro autorizaci platby na platební bráně.
 |**returnUrl** |*String*|URL adresa, na kterou bude klient přesměrován zpět do e-shopu po dokončení platby v případě, že u platby je vyžadováno potvrzení v rámci ověření platby. Maximální délka 300 znaků. Při přesměrování zpět na e-shop se předává stejná [sada parametrů](Základní-metody#eshop-return-params) jako v případě návratu z platební brány při platbě kartou.
@@ -544,6 +544,7 @@ Operace spustí zpracování Google Pay platby.
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64.
 
 ------
+
 
 ***Příklad požadavku: (googlepay@shop, platba prováděná z prohlížeče zákazníka)***
 
