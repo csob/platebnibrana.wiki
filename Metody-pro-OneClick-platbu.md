@@ -1,5 +1,3 @@
-
-
 ### Stručný přehled
 
 |Metoda| Popis
@@ -90,6 +88,7 @@ Operace ověří stav OneClick šablony. Zjištění stavu šablony doporučujem
 
 Návratové hodnoty relevantní pro operaci `oneclick/echo` (kódy 700-750) jsou uvedeny [v číselníku návratových hodnot](Volání-rozhraní-eAPI#operation-return-code).
 
+
 V odpovědi operace `oneclick/echo` může platební brána vrátit rozšíření obsahující [Data o kartě pro OneClick platbu](Data-o-kartě-pro-OneClick-platbu).
 
 --------
@@ -107,7 +106,7 @@ Operace založí OneClick platbu. Podmínkou je existence OneClick šablony, kte
 |**dttm** |*String*|Datum a čas odeslání požadavku ve formátu `YYYYMMDDHHMMSS`.
 |clientIp |*String*|IP adresa zákazníka (jeho prohlížeče) přistupujícího na e-shop obchodníka, formát ipv4 nebo ipv6. Pokud je `clientInitiated` = true, je parametr povinný.
 |totalAmount |*Number*|Celková cena v setinách základní měny. Pokud není vyplněno, přebírá se hodnota z *OneClick šablony*. Pokud je `totalAmount` vyplněn, musí být vyplněn také parametr `currency`.
-|currency |*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`, `RON`, `NOK`, `SEK`. Pokud není vyplněno, přebírá se hodnota z *OneClick šablony*.  Pokud je `currency` vyplněn, musí být vyplněn také parametr `totalAmount`.
+|currency |*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `RON`, `NOK`, `SEK`. Pokud není vyplněno, přebírá se hodnota z *OneClick šablony*.  Pokud je `currency` vyplněn, musí být vyplněn také parametr `totalAmount`.
 |closePayment |*Boolean*|Indikuje, zda má být platba automaticky zahrnuta do uzávěrky a proplacena. Povolené hodnoty: `true` / `false`. Pokud není vyplněno, přebírá se hodnota z *OneClick šablony*.
 |**returnUrl** |*String*|URL adresa, na kterou bude klient přesměrován zpět do e-shopu po dokončení platby v případě, že u platby je vyžadováno potvrzení v rámci ověření platby. Maximální délka 300 znaků. Při přesměrování zpět na e-shop se předává stejná [sada parametrů](Základní-metody#eshop-return-params) jako v případě návratu z platební brány při platbě kartou.
 |**returnMethod** |*String*|Metoda návratu na URL adresu e-shopu. Povolené hodnoty `POST`, `GET`. Doporučená metoda je `POST`.
@@ -178,8 +177,8 @@ Struktura pro předání dat pro provedení _otisku zařízení_. Pokud je otisk
 
 | Položka | Typ | Popis
 |---|---|---
-|browserInit|*Object*|Data pro provedení _otisku zařízení_ v prohlížeči zákazníka. Viz struktura [endpoint](Metody-pro-OneClick-platbu#endpoint).
-|sdkInit|*Object*|Data pro provedení _otisku zařízení_ v mobilní aplikaci zákazníka s integrovaným 3DS SDK. Viz struktura [sdkInit](Metody-pro-OneClick-platbu#sdkInit).
+|*browserInit*|*Object*|Data pro provedení _otisku zařízení_ v prohlížeči zákazníka. Viz struktura [endpoint](Metody-pro-OneClick-platbu#endpoint).
+|*sdkInit*|*Object*|Data pro provedení _otisku zařízení_ v mobilní aplikaci zákazníka s integrovaným 3DS SDK. Viz struktura [sdkInit](Metody-pro-OneClick-platbu#sdkInit).
 
 
 V případě, že je platba prováděna pomocí prohlížeče zákazníka (tzn. parametr `sdkUsed` je v init metodě nastaven na hodnotu `false`) a současně je vyžadován otisk zařízení (platební brána vrací v odpovědi vyplněnou strukturu `actions.fingerprint.browserInit`), je obchodník povinen na straně e-shopu vytvořit 1px iframe a otevřít v něm příslušnou url. V prohlížeči zákazníka se tak načte stránka platební brány, která obsahuje příslušný kód pro provedení otisku.  
@@ -194,8 +193,8 @@ V případě, že je v rámci _ověření platby_ vyžadováno _potvrzení_, obs
 
 | Položka | Typ | Popis
 |---|---|---
-|browserChallenge|*Object*|Parametry pro spuštění _potvrzení_ v rámci _ověření platby_ v prohlížeči zákazníka. Viz struktura [endpoint](Metody-pro-OneClick-platbu#endpoint).
-|sdkChallenge|*Object*|Parametry pro spuštění _potvrzení_ v rámci _ověření platby_ pomocí 3DS SDK v mobilní aplikaci zákazníka. Viz struktura [sdkChallenge](Metody-pro-OneClick-platbu#sdkChallenge).
+|*browserChallenge*|*Object*|Parametry pro spuštění _potvrzení_ v rámci _ověření platby_ v prohlížeči zákazníka. Viz struktura [endpoint](Metody-pro-OneClick-platbu#endpoint).
+|*sdkChallenge*|*Object*|Parametry pro spuštění _potvrzení_ v rámci _ověření platby_ pomocí 3DS SDK v mobilní aplikaci zákazníka. Viz struktura [sdkChallenge](Metody-pro-OneClick-platbu#sdkChallenge).
 
 
 V případě, že je platba prováděna pomocí prohlížeče zákazníka (tzn. parametr `sdkUsed` je v init metodě nastaven na hodnotu `false`) a současně je vyžadováno potvrzení platby (je vrácena vyplněná struktura `actions.authenticate.browserChallenge`), je obchodník povinen na straně e-shopu otevřít příslušnou url z `browserChallenge` (otevírá ji buď v iframe nebo v top.location). V prohlížeči zákazníka se tak načte stránka platební brány, která obsahuje příslušný kód pro provedení vlastního potvrzení platby. Zákazníkovi je (v rámci iframe nebo v rámci top.location) zobrazena stránka vydavatele karty, kde potvrzuje platbu. Poté, co je potvrzení platby dokončeno, je zákazníkovi zobrazen průběh dalšího zpracování platby (výsledek ověření a autorizace platby). Po dokončení zpracování je provedeno přesměrování na `returnUrl` e-shopu, (pokud je použit iframe, po přesměrování na `returnUrl` obchodník iframe zavírá), zobrazuje zákazníkovi v e-shopu výsledek platby.
@@ -212,7 +211,8 @@ Obecná struktura obsahující parametry pro otevření (zobrazení) daného end
 |**url**|*String*|URL adresa endpointu.
 |method|*String*|Metoda pro přechod na danou `url`. Povolené hodnoty `POST`, `GET`. Defaultní hodnota je `GET`.
 |vars|*Object*|Struktura pro předání parametrů ve formátu klíč-hodnota, např. `{"key1": "value1", ...}`. V případě `GET` požadavku je obchodník povinnen parametry url enkódovat jako _query string_, v případě `POST` požadavku musí být předány v těle požadavku ve formátu `application/x-www-form-urlencoded`.
- 
+
+
 Přestože jsou ve specifikaci endpointu uvedeny obě metody (`GET` i `POST`), platební brána aktuálně používá pro provedení _otisku zařízení_ nebo pro spuštění _potvrzení_ v rámci _ověření platby_ pouze `GET` metodu (vrací se vždy jen vyplněná `url` bez parametrů `vars`).
 
 --------
