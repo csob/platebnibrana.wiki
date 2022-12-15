@@ -115,5 +115,3 @@ Mikrostavy lze v e-shopu využít pro získání lepšího přehledu o průběhu
 Mikrostavy pro jednotlivé platební metody se liší podle průběhu platebního procesu, logiky platební metody a situací, do kterých se může zákazník dostat. Mikrostav vždy nese informaci o platební metodě, která právě probíhá nebo kterou byla transakce dokončena. Je-li to možné, mikrostavy dávají e-shopu i informaci o tom, zda zákazník provedl pokus o platbu.
 
 [Mikrostavy pro platební metodu Skip Pay](Metody-pro-platbu-Skip-Pay#status-detail)
-
-[Mikrostavy pro platební metodu NEJsplátka](Metody-pro-NEJsplátku#status-detail)

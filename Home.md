@@ -40,11 +40,6 @@ API platební brány nově podporuje možnost přímo integrovat [platbu peněž
 Více informací o možnostech, které nabízí Google Pay [najdete zde](Google-Pay), specifikaci technické integrace pak v [API metodách pro Google Pay](Metody-pro-Google-Pay).
 
 
-### NEJsplátka – nechte Vaše zákazníky vybrat si úvěr
-
-API platební brány nově podporuje novou platební metodu, která umožňuje zákazníkům vybrat si úvěr během platby v e-shopu. Pokud poskytovatel úvěru umí dokončit úvěrový proces online, získává obchodník potvrzení platby ihned a může doručit zboží. K proplacení transakce na účet obchodníka pak dojde po doručení zboží zákazníkovi. Více informací, jak funguje NEJsplátka, najdete [zde](NEJsplátka), popis API metod pro NEJsplátku je pak v [technické dokumentaci](Metody-pro-NEJsplátku).
-NEJsplátka je poskytována ve spolupráci s [Ušetřeno.cz](www.usetreno.cz).
-
 ### Omezení podpory hlášení tržeb EET
 
 V souladu s rozhodnutím vlády ČR o zrušení EET dojde v dohledné době k plnému omezení EET funkčnosti na naší platební bráně. Na eAPI verzi 1.9 již není EET rozšíření podporováno, na starších verzích eAPI (verze 1.6, 1.7, 1.8) podporu ukončíme po vydání finálního vládního rozhodnutí.

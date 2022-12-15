@@ -73,17 +73,6 @@ Platební metoda mallpay se od předchozích způsobů platby poněkud liší: o
 |[mallpay/cancel](Metody-pro-platbu-mallpay#mallpay-cancel-operation)|Pomocí této operace může obchodník zrušit Odloženou platbu.
 |[mallpay/refund](Metody-pro-platbu-mallpay#mallpay-refund-operation)|Provedení vratky u mallpay platby.
 
-### Integrace metod pro NEJsplátku (loan@shop)
-
-NEJsplátka je podobně jako metoda mallpay odlišná: obchodník sice nejprve založí platbu pomocí `loan/init` a zjišťuje její stav pomocí `payment/status`, další průběh zpracování je ale odlišný - obchodník může platbu zrušit (`loan/cancel`). Dále poté, co doručil nebo odeslal zboží zákazníkovi, předává na platební bránu logistický stav (`loan/logistics`) a odlišně se provádí i vrácení (`loan/refund`).
-
-|Metoda| Popis
-|---|---
-|[loan/init](Metody-pro-NEJsplátku#loan-init-operation)|Založení platby typu NEJsplátka.
-|[loan/logistics](Metody-pro-NEJsplátku#loan-logistics-operation)|Pomocí této operace obchodník předá údaje o doručení nebo odeslání zboží zákazníkovi.
-|[loan/cancel](Metody-pro-NEJsplátku#loan-cancel-operation)|Pomocí této operace může obchodník zrušit NEJsplátku.
-|[loan/refund](Metody-pro-NEJsplátku#loan-refund-operation)|Provedení vratky NEJsplátky.
-
 
 ### Pomocné metody
 
