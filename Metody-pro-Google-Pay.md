@@ -9,7 +9,7 @@
 
 Následující schéma zachycuje průběh Google Pay platby:
 
-[[img/cs_CZ/googlepay-at-shop-highlevel-cz.png | height=484px]]
+[[img/cs_CZ/googlepay-at-shop-highlevel-cz.png | height=850px]]
 
 Zákazník platí na e-shopu svou objednávku. Obchodník zobrazuje zákazníkovi možnost zaplatit pomocí Google Pay platby, přičemž parametry pro inicializaci získává pomocí volání operace `googlepay/echo` (0).
 
