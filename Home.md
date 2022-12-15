@@ -71,7 +71,7 @@ Při nové implementaci doporučujeme vždy zvolit nejnovější dostupnou verzi
 | Apple Pay |`applepay/init`|–|–|–|–|✔️|✔️
 | Google Pay |`googlepay/init`|–|–|–|–|–|✔️
 | Platba na míru |`payment/init`|–|–|–|–|✔️|✔️
-| NEJsplátka |`loan/init`|–|–|–|–|–|✔️
+| NEJsplátka |`loan/init`|–|–|–|–|–|❌<sup>8</sup>
 | mallpay (resp. Skip Pay) |`mallpay/init`|–|–|–|–|✔️|✔️
 | Platební tlačítko ČSOB |`button/init`|–|–|–|✔️<sup>3</sup>|✔️|✔️
 | Zjištění stavu platby |`payment/status`|✔️|✔️|✔️|✔️|✔️|✔️
@@ -95,6 +95,8 @@ _5) eAPI 1.0 umožňuje zaúčtování jen návrat (refund) v plné výši, verz
 _6) od [eAPI 1.8](Základní-metody#echo-operation) byla operace `customer/info` přejmenována na `echo/customer`_
 
 _7) EET rozšíření není od verze 1.9 podporována. Je možné ji nadále používat ve verzích 1.6, 1.7 a 1.8_
+
+_8) Srovnávač spotřebitelských úvěrů NEJsplátka není aktuálně aktivní._
 
 ## Chcete si jen zkusit, jak brána funguje?
 
