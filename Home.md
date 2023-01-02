@@ -42,9 +42,7 @@ Více informací o možnostech, které nabízí Google Pay [najdete zde](Google-
 
 ### Omezení podpory hlášení tržeb EET
 
-V souladu s rozhodnutím vlády ČR o zrušení EET dojde v dohledné době k plnému omezení EET funkčnosti na naší platební bráně. Na eAPI verzi 1.9 již není EET rozšíření podporováno, na starších verzích eAPI (verze 1.6, 1.7, 1.8) podporu ukončíme po vydání finálního vládního rozhodnutí.
- 
-Na upřesnění termínu pracujeme – dle vládního vyjádření očekáváme, že služba bude odstavena k 31.12.2022.  
+V souladu s rozhodnutím vlády ČR o zrušení EET bylo k 31.12.2022 pozastaveno zpracování EET hlášení. EET rozšíření (původně dostupné ve verzích API 1.6, 1.7 a 1.8) je neaktivní.  
 
 ## Podporované verze API
 
@@ -57,9 +55,9 @@ V současné době jsou podporovány verze 1.0, 1.5, 1.6, 1.7, 1.8 a 1.9.
 | 1.0 | 06/2015 | 10/2018 | n/a |Výchozí verze při spuštění nové platební brány do provozu.
 | 1.5 | 10/2015 | 10/2019 | n/a |Přidává opakovanou platbu (registraci a její následné provedení), umožňuje provedení částečné vratky transakce.
 | 1.6 | 04/2016 | 10/2019 | n/a |Přidává datum zaúčtování (extension), umožňuje nastavit životnost transakce na bráně a možnost multibrandingu na jednom merchantID (více barevných schémat, logotypů).
-| 1.7 | 01/2017 | 10/2019 | n/a |Přidává podporu [platebního tlačítka ČSOB](Platební-tlačítko-ČSOB) (jako náhradu systému PaySec). Paralelně je spouštěna podpora EET, která je dostupná v eAPI 1.6, 1.7 a 1.8. API ve verzi 1.9 EET již nepodporuje.
+| 1.7 | 01/2017 | 10/2019 | n/a |Přidává podporu [platebního tlačítka ČSOB](Platební-tlačítko-ČSOB) (jako náhradu systému PaySec). Paralelně byla spouštěna podpora EET, která byla dostupná v eAPI 1.6, 1.7 a 1.8. API ve verzi 1.9 EET již nepodporuje, provoz EET ukončen k 31.12.2022.
 | 1.8 | 10/2019 | 04/2022 | n/a |Přidává podporu Apple Pay, mallpay, Platby na míru, mění algoritmus podpisu na SHA-256 a přidává povinnost předávat klientskou IP adresu při OneClick platbě. V rámci operace [`payment/init`](Základní-metody#payment-init-operation) byl zrušen parametr `description` (mění se tím i výpočet podpisu).
-| 1.9 | 04/2022 | n/a | n/a |Přidává podporu Google Pay, Platby na splátky, vylepšené ověřování pomocí 3D Secure 2 a vylepšené zabezpečení Apple Pay. Již nepodporuje rozšíření pro EET (nadále dostupné na nižších API verzích).
+| 1.9 | 04/2022 | n/a | n/a |Přidává podporu Google Pay, Platby na splátky, vylepšené ověřování pomocí 3D Secure 2 a vylepšené zabezpečení Apple Pay. Již nepodporuje rozšíření pro EET (provoz ve starších verzích ukončen k 31.12.2022).
 
 Při nové implementaci doporučujeme vždy zvolit nejnovější dostupnou verzi API. Zejména při výrazných vylepšeních funkcí budou starší verze omezovány, protože nové verze eAPI budou reagovat mimo jiné na změny v povinných pravidlech karetních asociací. 
 
@@ -80,7 +78,7 @@ Při nové implementaci doporučujeme vždy zvolit nejnovější dostupnou verzi
 | Žádost o vrácení transakce |`payment/refund`|✔️ <sup>5</sup>|✔️|✔️|✔️|✔️|✔️
 | Kontrola brány |`echo`|✔️|✔️|✔️|✔️|✔️|✔️
 | Kontrola zákazníka |`echo/customer`|✔️<sup>6</sup>|✔️<sup>6</sup>|✔️<sup>6</sup>|✔️<sup>6</sup>|✔️|✔️
-| Hlášení tržby EET | rozšíření |–|–|✔️|✔️|✔️|–<sup>7</sup>
+| Hlášení tržby EET | rozšíření |–|–|❌|❌|❌|–<sup>7</sup>
 
 _1) neumožňuje nastavit životnost transakce (pouze default 30 min), nepodporuje multibranding_
 
@@ -94,7 +92,7 @@ _5) eAPI 1.0 umožňuje zaúčtování jen návrat (refund) v plné výši, verz
 
 _6) od [eAPI 1.8](Základní-metody#echo-operation) byla operace `customer/info` přejmenována na `echo/customer`_
 
-_7) EET rozšíření není od verze 1.9 podporována. Je možné ji nadále používat ve verzích 1.6, 1.7 a 1.8_
+_7) EET rozšíření není od verze 1.9 podporováno. Ve verzích 1.6, 1.7 a 1.8 byla podpora ukončena k 31.12.2022._
 
 _8) Srovnávač spotřebitelských úvěrů NEJsplátka není aktuálně aktivní._
 
