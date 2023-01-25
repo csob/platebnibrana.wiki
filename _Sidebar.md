@@ -3,6 +3,7 @@
 1. [API integrace a zabezpečení](API-integrace-a-zabezpečení)
 1. [Návod na přechod do produkčního prostředí](Přechod-do-produkčního-prostředí)
 1. [Testovací karty](Testovací-karty)
+1. [API Sunset](API-Sunset)
 
 ### :moneybag: Platby
 1. [Ověření karetních plateb](Ověření-karetních-plateb)
