@@ -33,22 +33,22 @@ Ukončení je naplánováno podle následujícího harmonogramu:
 
 **1.2.2023**
 
-ukončení OneClick plateb pro eAPI 1.8 a nižší (všechny OneClick šablony vytvořené ve starších verzích eAPI lze použít v eAPI 1.9)
-ukončení platební metody Apple Pay integrované přímo do e-shopu obchodníka (applepay@shop) pro eAPI 1.8 a nižší
+- Ukončení OneClick plateb pro eAPI 1.8 a nižší (všechny OneClick šablony vytvořené ve starších verzích eAPI lze použít v eAPI 1.9)
+- Ukončení platební metody Apple Pay integrované přímo do e-shopu obchodníka (applepay@shop) pro eAPI 1.8 a nižší
 
 **1.3.2023**
 
-Ukončení LegacyAPI, které bylo možné použít v rámci migrace z GP Webpay
-Ukončení eAPI 1.0
+- Ukončení LegacyAPI, které bylo možné použít v rámci migrace z GP Webpay
+- Ukončení eAPI 1.0
 
 **1.4.2023**
 
-Ukončení eAPI 1.5
-Ukončení eAPI 1.6
+- Ukončení eAPI 1.5
+- Ukončení eAPI 1.6
 
 **1.5.2023**
 
-Ukončení eAPI 1.7
+- Ukončení eAPI 1.7
 
 
 Verze eAPI 1.8 prozatím nemá stanoveno datum ukončení. Nicméně v blízké době můžete očekávat i ohlášení termínu pro ukončení této verze. 
