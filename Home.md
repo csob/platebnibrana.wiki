@@ -48,14 +48,14 @@ V souladu s rozhodnutím vlády ČR o zrušení EET bylo k 31.12.2022 pozastaven
 
 Nové eAPI je současnost a zároveň budoucnost komunikace mezi obchodníkem a platební bránou. Než začnete bránu do vašeho e-shopu nebo mobilní aplikace eAPI integrovat, podívejte se, prosím, na kompletní dokumentaci k eAPI mezi e-shopem a bránou a návod, jak simulovat různé transakční stavy a jaké používat testovací karty.
 
-V současné době jsou podporovány verze 1.0, 1.5, 1.6, 1.7, 1.8 a 1.9.
+V současné době jsou podporovány verze 1.0, 1.5, 1.6, 1.7, 1.8 a 1.9. Ukončování jednotlivých eAPI je popsáno detailněji na stránce [API Sunset](API-Sunset).
 
-| Verze eAPI | Uvedeno | Nedoporučeno | Ukončeno| Nové funkce a změny
+| Verze eAPI | Uvedeno | Nedoporučeno | Termín ukončení| Nové funkce a změny
 |:---:|:--:|:---:|:---:|:---
-| 1.0 | 06/2015 | 10/2018 | n/a |Výchozí verze při spuštění nové platební brány do provozu.
-| 1.5 | 10/2015 | 10/2019 | n/a |Přidává opakovanou platbu (registraci a její následné provedení), umožňuje provedení částečné vratky transakce.
-| 1.6 | 04/2016 | 10/2019 | n/a |Přidává datum zaúčtování (extension), umožňuje nastavit životnost transakce na bráně a možnost multibrandingu na jednom merchantID (více barevných schémat, logotypů).
-| 1.7 | 01/2017 | 10/2019 | n/a |Přidává podporu [platebního tlačítka ČSOB](Platební-tlačítko-ČSOB) (jako náhradu systému PaySec). Paralelně byla spouštěna podpora EET, která byla dostupná v eAPI 1.6, 1.7 a 1.8. API ve verzi 1.9 EET již nepodporuje, provoz EET ukončen k 31.12.2022.
+| 1.0 | 06/2015 | 10/2018 | 1.3.2023 |Výchozí verze při spuštění nové platební brány do provozu.
+| 1.5 | 10/2015 | 10/2019 | 1.4.2023 |Přidává opakovanou platbu (registraci a její následné provedení), umožňuje provedení částečné vratky transakce.
+| 1.6 | 04/2016 | 10/2019 | 1.4.2023 |Přidává datum zaúčtování (extension), umožňuje nastavit životnost transakce na bráně a možnost multibrandingu na jednom merchantID (více barevných schémat, logotypů).
+| 1.7 | 01/2017 | 10/2019 | 1.5.2023 |Přidává podporu [platebního tlačítka ČSOB](Platební-tlačítko-ČSOB) (jako náhradu systému PaySec). Paralelně byla spouštěna podpora EET, která byla dostupná v eAPI 1.6, 1.7 a 1.8. API ve verzi 1.9 EET již nepodporuje, provoz EET ukončen k 31.12.2022.
 | 1.8 | 10/2019 | 04/2022 | n/a |Přidává podporu Apple Pay, mallpay, Platby na míru, mění algoritmus podpisu na SHA-256 a přidává povinnost předávat klientskou IP adresu při OneClick platbě. V rámci operace [`payment/init`](Základní-metody#payment-init-operation) byl zrušen parametr `description` (mění se tím i výpočet podpisu).
 | 1.9 | 04/2022 | n/a | n/a |Přidává podporu Google Pay, Platby na splátky, vylepšené ověřování pomocí 3D Secure 2 a vylepšené zabezpečení Apple Pay. Již nepodporuje rozšíření pro EET (provoz ve starších verzích ukončen k 31.12.2022).
 
