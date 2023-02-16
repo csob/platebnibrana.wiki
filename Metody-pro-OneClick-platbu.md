@@ -115,6 +115,7 @@ Operace založí OneClick platbu. Podmínkou je existence OneClick šablony, kte
 |clientInitiated |*Boolean*|Indikuje, zda je možné provést _ověření platby_ za přítomnosti zákazníka. Povolené hodnoty: `true` / `false`. Defaultní hodnota: `true`.
 |sdkUsed |*Boolean*|Indikuje, zda je ověření platby prováděno přes 3DS SDK (v případě mobilní aplikace) nebo ne (platba přes prohlížeč). Povolené hodnoty: `true` / `false`. Defaultní hodnota: `false`.
 |merchantData|*String*|Libovolná pomocná data, která předává obchodník na bránu, musí být kódována v BASE64. Maximální délka po zakódování je 255 znaků.
+|ttlSec	|*Number*|Nastavení životnosti platby, v sekundách, min. povolená hodnota 300, max. povolená hodnota 1800 (5-30 min). Defaultní hodnota: 1800. Životnost platby je počítána od okamžiku provolání `oneclick/init`.
 |**signature**|*String*|Podpis požadavku, kódováno v BASE64.
 
 
