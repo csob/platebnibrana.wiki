@@ -15,9 +15,9 @@ Následující testovací karty jsou určeny pro otestování ověření platby 
 
 | Číslo karty | Popis
 |:-:|---
-|**4000007000010006**|Simulace **úspěšného** ověření bez nutnosti provádět potvrzení platby zákazníkem. Pokračuje se do autorizace.
-|**4000007000020005**|Simulace **neúspěšného** ověření (bez nutnosti provádět potvrzení platby zákazníkem). Nepokračuje se do autorizace.
-|**4000007000030004**|Simulace ověření platby **včetně potvrzení platby** zákazníkem. Zákazníkovi se zobrazí ověřovací obrazovka pro zadání OTP kódu. V závislosti na zadané hodnotě se simuluje výsledek ověření:<br/>`1234` = úspěšné ověření (pokračuje se do autorizace)<br/>jakýkoliv jiný kód = ověření zamítnuto, nepokračuje se do autorizace.
+|**4000007000010006**|Simulace **úspěšného** ověření bez nutnosti provádět potvrzení platby zákazníkem. Pro danou kartu je vyžadováno provedení otisku prohlížeče. Pokračuje se do autorizace.
+|**4000007000020005**|Simulace **neúspěšného** ověření (bez nutnosti provádět potvrzení platby zákazníkem). Pro danou kartu je vyžadováno provedení otisku prohlížeče. Nepokračuje se do autorizace.
+|**4000007000030004**|Simulace ověření platby **včetně potvrzení platby** zákazníkem. Pro danou kartu je vyžadováno provedení otisku prohlížeče. Zákazníkovi se zobrazí ověřovací obrazovka pro zadání OTP kódu. V závislosti na zadané hodnotě se simuluje výsledek ověření:<br/>`1234` = úspěšné ověření (pokračuje se do autorizace)<br/>jakýkoliv jiný kód = ověření zamítnuto, nepokračuje se do autorizace.
 
 Následující testovací karty jsou určeny pro otestování ověření platby **prováděné z mobilní aplikace s integrovaným 3DS SDK**. 
 
@@ -32,27 +32,38 @@ Následující testovací karty jsou určeny pro otestování ověření platby 
 
 Pro provedení úvodní OneClick platby, při které se založí šablona platby, použijte na platební bráně kartu `4000007000030004`, zadejte libovolnou expiraci, CVC `100` a v rámci potvrzení platby zadejte OTP kód `1234`. 
 
-U následné OneClick platby bude simulace výsledku ověření závislá na celkové částce platby - nastavte parametr `totalAmount` v rámci [`oneclick/init`](Metody-pro-OneClick-platbu#oneclick-init-operation) na příslušnou hodnotu uvedenou v tabulce níže (jedná se o celkovou cenu platby v setinách základní měny, přičemž parametr `currency` lze zvolit libovolně).
+U následné OneClick platby bude simulace výsledku ověření závislá na celkové částce platby - nastavte parametr `totalAmount` v rámci [`oneclick/init`](Metody-pro-OneClick-platbu#oneclick-init-operation) na příslušnou hodnotu uvedenou v tabulce níže (jedná se o celkovou cenu platby v setinách základní měny, přičemž parametr `currency` lze zvolit libovolně). 
+
+Níže uvedené varianty umožňují otestovat jak platby vyžadující provedení otisku prohlížeče (v response na `oneclick/init` volání se vrací struktura *actions.fingerprint.browserInit*) tak platby, u kterých otisk prohlížeče není vyžadován. Tyto testy jsou určeny pro OneClick platby, u kterých je přítomen zákazník (parametr `clientInitiated` je nastaven na `true`).
 
 | totalAmount | Popis
 |:-:|---
-|**100**|Simulace **úspěšného** ověření bez nutnosti provádět potvrzení platby zákazníkem. Pokračuje se do autorizace, platba je potvrzena.
-|**200**|Simulace **neúspěšného** ověření (bez nutnosti provádět potvrzení platby zákazníkem). Nepokračuje se do autorizace, platba je zamítnuta.
-|**XXX**|Jakákoliv částka odlišná od výše uvedených simuluje ověření platby včetně potvrzení platby zákazníkem. Zákazníkovi se zobrazí ověřovací obrazovka pro zadání OTP kódu. V závislosti na zadané hodnotě se simuluje výsledek ověření:<br/>`1234` = úspěšné ověření (pokračuje se do autorizace, platba je potvrzena)<br/>jakýkoliv jiný kód = ověření zamítnuto, nepokračuje se do autorizace, platba je zamítnuta.
+|**100**|Simulace **úspěšného** ověření bez nutnosti provádět potvrzení platby zákazníkem. Pro danou kartu **je vyžadováno** provedení otisku prohlížeče. Pokračuje se do autorizace, platba je potvrzena.
+|**200**|Simulace **neúspěšného** ověření (bez nutnosti provádět potvrzení platby zákazníkem). Pro danou kartu **je vyžadováno** provedení otisku prohlížeče. Nepokračuje se do autorizace, platba je zamítnuta.
+|**300**|Simulace **úspěšného** ověření bez nutnosti provádět potvrzení platby zákazníkem. Pro danou kartu **není vyžadováno** provedení otisku prohlížeče. Pokračuje se do autorizace, platba je potvrzena.
+|**400**|Simulace **neúspěšného** ověření (bez nutnosti provádět potvrzení platby zákazníkem). Pro danou kartu **není vyžadováno** provedení otisku prohlížeče. Nepokračuje se do autorizace, platba je zamítnuta.
+|**500**|Simulace ověření platby včetně potvrzení platby zákazníkem. Pro danou kartu **není vyžadováno** provedení otisku prohlížeče. Zákazníkovi se zobrazí ověřovací obrazovka pro zadání OTP kódu. V závislosti na zadané hodnotě se simuluje výsledek ověření:<br/>`1234` = úspěšné ověření (pokračuje se do autorizace, platba je potvrzena)<br/>jakýkoliv jiný kód = ověření zamítnuto, nepokračuje se do autorizace, platba je zamítnuta.
+|**XXX**|Jakákoliv částka odlišná od výše uvedených simuluje ověření platby včetně potvrzení platby zákazníkem. Pro danou kartu **je vyžadováno** provedení otisku prohlížeče. Zákazníkovi se zobrazí ověřovací obrazovka pro zadání OTP kódu. V závislosti na zadané hodnotě se simuluje výsledek ověření:<br/>`1234` = úspěšné ověření (pokračuje se do autorizace, platba je potvrzena)<br/>jakýkoliv jiný kód = ověření zamítnuto, nepokračuje se do autorizace, platba je zamítnuta.
 
 
 ## Testování Apple Pay a Google Pay plateb na integračním prostředí
 
 U Apple Pay a Google Pay plateb se na integračním prostředí nepoužívá opravdové číslo karty, provádí se nahrazení testovací kartou na základě celkové částky platby - nastavte parametr `totalAmount` v rámci [`applepay/init`](Metody-pro-Apple-Pay#applepay-init-operation) nebo [`googlepay/init`](Metody-pro-Google-Pay#googlepay-init-operation) na příslušnou hodnotu uvedenou v tabulce níže (jedná se o celkovou cenu platby v setinách základní měny, přičemž parametr `currency` lze zvolit libovolně).
 
+Níže uvedené varianty umožňují otestovat jak platby vyžadující provedení otisku prohlížeče (v response na *init* volání se vrací struktura *actions.fingerprint.browserInit*) tak platby, u kterých otisk prohlížeče není vyžadován..
+
 | totalAmount | Popis
 |:-:|---
-|**100**|Simulace **úspěšného** ověření bez nutnosti provádět potvrzení platby zákazníkem. Pokračuje se do autorizace, platba je potvrzena.
-|**200**|Simulace **neúspěšného** ověření (bez nutnosti provádět potvrzení platby zákazníkem). Nepokračuje se do autorizace, platba je zamítnuta.
-|**XXX**|Jakákoliv částka odlišná od výše uvedených simuluje ověření platby včetně potvrzení platby zákazníkem. Zákazníkovi se zobrazí ověřovací obrazovka pro zadání OTP kódu. V závislosti na zadané hodnotě se simuluje výsledek ověření:<br/>`1234` = úspěšné ověření (pokračuje se do autorizace, platba je potvrzena)<br/>jakýkoliv jiný kód = ověření zamítnuto, nepokračuje se do autorizace, platba je zamítnuta. 
+|**100**|Simulace **úspěšného** ověření bez nutnosti provádět potvrzení platby zákazníkem. Pro danou kartu **je vyžadováno** provedení otisku prohlížeče. Pokračuje se do autorizace, platba je potvrzena.
+|**200**|Simulace **neúspěšného** ověření (bez nutnosti provádět potvrzení platby zákazníkem). Pro danou kartu **je vyžadováno** provedení otisku prohlížeče. Nepokračuje se do autorizace, platba je zamítnuta.
+|**300**|Simulace **úspěšného** ověření bez nutnosti provádět potvrzení platby zákazníkem. Pro danou kartu **není vyžadováno** provedení otisku prohlížeče. Pokračuje se do autorizace, platba je potvrzena.
+|**400**|Simulace **neúspěšného** ověření (bez nutnosti provádět potvrzení platby zákazníkem). Pro danou kartu **není vyžadováno** provedení otisku prohlížeče. Nepokračuje se do autorizace, platba je zamítnuta.
+|**500**|Simulace ověření platby včetně potvrzení platby zákazníkem. Pro danou kartu **není vyžadováno** provedení otisku prohlížeče. Zákazníkovi se zobrazí ověřovací obrazovka pro zadání OTP kódu. V závislosti na zadané hodnotě se simuluje výsledek ověření:<br/>`1234` = úspěšné ověření (pokračuje se do autorizace, platba je potvrzena)<br/>jakýkoliv jiný kód = ověření zamítnuto, nepokračuje se do autorizace, platba je zamítnuta.
+|**XXX**|Jakákoliv částka odlišná od výše uvedených simuluje ověření platby včetně potvrzení platby zákazníkem. Pro danou kartu **je vyžadováno** provedení otisku prohlížeče. Zákazníkovi se zobrazí ověřovací obrazovka pro zadání OTP kódu. V závislosti na zadané hodnotě se simuluje výsledek ověření:<br/>`1234` = úspěšné ověření (pokračuje se do autorizace, platba je potvrzena)<br/>jakýkoliv jiný kód = ověření zamítnuto, nepokračuje se do autorizace, platba je zamítnuta.
 
 
 ## Testovací karty dle regionů a vydavatelů
+
 
 | Číslo karty | Popis
 |:-:|---
