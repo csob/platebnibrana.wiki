@@ -38,11 +38,11 @@ Ukončení je naplánováno podle následujícího harmonogramu:
 
 **1.3.2023**
 
-- Ukončení LegacyAPI, které bylo možné použít v rámci migrace z GP Webpay
 - Ukončení eAPI 1.0
 
 **1.4.2023**
 
+- Ukončení LegacyAPI, které bylo možné použít v rámci migrace z GP Webpay
 - Ukončení eAPI 1.5
 - Ukončení eAPI 1.6
 
