@@ -44,7 +44,7 @@ Krok 7: (pouze pro ověření s potvrzením) obchodník zjišťuje stav platby (
 
 **Ověření v iOS / Android mobilních aplikacích a použití SDK**
 
-Pro Google Pay platby v iOS a Android nativních mobilních aplikacích je nutné použít mobilní SDK, které je globálně technicky standardizováno na platformě EMV. Toto SDK sbírá technická data o zařízení uživatele (pro rizikovou analýzu vydavatele karty) a v případě ověření s potvrzením zobrazuje ověřovací stránku vydavatele karty.
+Pro Google Pay platby v iOS a Android nativních mobilních aplikacích je možné použít mobilní SDK, které je globálně technicky standardizováno na platformě EMV. Toto SDK sbírá technická data o zařízení uživatele (pro rizikovou analýzu vydavatele karty) a v případě ověření s potvrzením zobrazuje ověřovací stránku vydavatele karty.
 SDK není vázané na platební bránu a můžete tak použít jakékoli SDK s EMV certifikací. Seznam jejich poskytovatelů najdete [v seznamu](https://www.emvco.com/approved-registered/approved-products/?action=search_products&approved_product_expiration_date=&approved_product_expiration_date=2022-02-23&px_search=&emvco_product_3dsecure%5B%5D=3ds-sdk-products). ČSOB pracuje s mobilním SDK společnosti NetCetera – budete-li o něj mít zájem, kontaktujte, prosím, akceptacekaret@csob.cz. Předávání výstupů z SDK a získávání parametrů pro SDK z platební brány najdete v [technické specifikaci Google Pay plateb](Metody-pro-Google-Pay). 
 
 
