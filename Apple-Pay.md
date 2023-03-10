@@ -39,7 +39,7 @@ Platby Apple Pay jsou ověřené Face ID, Touch ID nebo na hodinkách Apple Watc
 
 ### Ověření v iOS / Android mobilních aplikacích a použití SDK
 
-Pro Apple Pay platby v nativních mobilních aplikacích je nutné použít mobilní SDK, které je globálně technicky standardizováno na platformě EMV. Toto SDK sbírá technická data o zařízení uživatele (pro rizikovou analýzu vydavatele karty). 
+Pro Apple Pay platby v nativních mobilních aplikacích je možné použít mobilní SDK, které je globálně technicky standardizováno na platformě EMV. Toto SDK sbírá technická data o zařízení uživatele (pro rizikovou analýzu vydavatele karty). 
 SDK není vázané na platební bránu a můžete tak použít jakékoli SDK s EMV certifikací. Seznam jejich poskytovatelů najdete [v seznamu](https://www.emvco.com/approved-registered/approved-products/?action=search_products&px_search=&emvco_product_3dsecure%5B%5D=3ds-sdk-products). ČSOB pracuje s mobilním SDK společnosti NetCetera – budete-li o něj mít zájem, kontaktujte, prosím, akceptacekaret@csob.cz. Předávání výstupů z SDK a získávání parametrů pro SDK z platební brány najdete v [technické specifikaci Apple Pay plateb](Metody-pro-Apple-Pay). 
 
 
