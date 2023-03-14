@@ -38,11 +38,11 @@ Níže uvedené varianty umožňují otestovat jak platby vyžadující proveden
 
 | totalAmount | Popis
 |:-:|---
-|**100**|Simulace **úspěšného** ověření bez nutnosti provádět potvrzení platby zákazníkem. Pro danou kartu **je vyžadováno** provedení otisku prohlížeče. Pokračuje se do autorizace, platba je potvrzena.
-|**200**|Simulace **neúspěšného** ověření (bez nutnosti provádět potvrzení platby zákazníkem). Pro danou kartu **je vyžadováno** provedení otisku prohlížeče. Nepokračuje se do autorizace, platba je zamítnuta.
-|**300**|Simulace **úspěšného** ověření bez nutnosti provádět potvrzení platby zákazníkem. Pro danou kartu **není vyžadováno** provedení otisku prohlížeče. Pokračuje se do autorizace, platba je potvrzena.
-|**400**|Simulace **neúspěšného** ověření (bez nutnosti provádět potvrzení platby zákazníkem). Pro danou kartu **není vyžadováno** provedení otisku prohlížeče. Nepokračuje se do autorizace, platba je zamítnuta.
-|**500**|Simulace ověření platby včetně potvrzení platby zákazníkem. Pro danou kartu **není vyžadováno** provedení otisku prohlížeče. Zákazníkovi se zobrazí ověřovací obrazovka pro zadání OTP kódu. V závislosti na zadané hodnotě se simuluje výsledek ověření:<br/>`1234` = úspěšné ověření (pokračuje se do autorizace, platba je potvrzena)<br/>jakýkoliv jiný kód = ověření zamítnuto, nepokračuje se do autorizace, platba je zamítnuta.
+|**100 (1 Kč) nebo 10000 (100 Kč)**|Simulace **úspěšného** ověření bez nutnosti provádět potvrzení platby zákazníkem. Pro danou kartu **je vyžadováno** provedení otisku prohlížeče. Pokračuje se do autorizace, platba je potvrzena.
+|**200 (2 Kč) nebo 20000 (200 Kč)**|Simulace **neúspěšného** ověření (bez nutnosti provádět potvrzení platby zákazníkem). Pro danou kartu **je vyžadováno** provedení otisku prohlížeče. Nepokračuje se do autorizace, platba je zamítnuta.
+|**300 (3 Kč) nebo 30000 (300 Kč)**|Simulace **úspěšného** ověření bez nutnosti provádět potvrzení platby zákazníkem. Pro danou kartu **není vyžadováno** provedení otisku prohlížeče. Pokračuje se do autorizace, platba je potvrzena.
+|**400 (4 Kč) nebo 40000 (400 Kč)**|Simulace **neúspěšného** ověření (bez nutnosti provádět potvrzení platby zákazníkem). Pro danou kartu **není vyžadováno** provedení otisku prohlížeče. Nepokračuje se do autorizace, platba je zamítnuta.
+|**500 (5 Kč) nebo 50000 (500 Kč)**|Simulace ověření platby včetně potvrzení platby zákazníkem. Pro danou kartu **není vyžadováno** provedení otisku prohlížeče. Zákazníkovi se zobrazí ověřovací obrazovka pro zadání OTP kódu. V závislosti na zadané hodnotě se simuluje výsledek ověření:<br/>`1234` = úspěšné ověření (pokračuje se do autorizace, platba je potvrzena)<br/>jakýkoliv jiný kód = ověření zamítnuto, nepokračuje se do autorizace, platba je zamítnuta.
 |**XXX**|Jakákoliv částka odlišná od výše uvedených simuluje ověření platby včetně potvrzení platby zákazníkem. Pro danou kartu **je vyžadováno** provedení otisku prohlížeče. Zákazníkovi se zobrazí ověřovací obrazovka pro zadání OTP kódu. V závislosti na zadané hodnotě se simuluje výsledek ověření:<br/>`1234` = úspěšné ověření (pokračuje se do autorizace, platba je potvrzena)<br/>jakýkoliv jiný kód = ověření zamítnuto, nepokračuje se do autorizace, platba je zamítnuta.
 
 
@@ -54,11 +54,11 @@ Níže uvedené varianty umožňují otestovat jak platby vyžadující proveden
 
 | totalAmount | Popis
 |:-:|---
-|**100**|Simulace **úspěšného** ověření bez nutnosti provádět potvrzení platby zákazníkem. Pro danou kartu **je vyžadováno** provedení otisku prohlížeče. Pokračuje se do autorizace, platba je potvrzena.
-|**200**|Simulace **neúspěšného** ověření (bez nutnosti provádět potvrzení platby zákazníkem). Pro danou kartu **je vyžadováno** provedení otisku prohlížeče. Nepokračuje se do autorizace, platba je zamítnuta.
-|**300**|Simulace **úspěšného** ověření bez nutnosti provádět potvrzení platby zákazníkem. Pro danou kartu **není vyžadováno** provedení otisku prohlížeče. Pokračuje se do autorizace, platba je potvrzena.
-|**400**|Simulace **neúspěšného** ověření (bez nutnosti provádět potvrzení platby zákazníkem). Pro danou kartu **není vyžadováno** provedení otisku prohlížeče. Nepokračuje se do autorizace, platba je zamítnuta.
-|**500**|Simulace ověření platby včetně potvrzení platby zákazníkem. Pro danou kartu **není vyžadováno** provedení otisku prohlížeče. Zákazníkovi se zobrazí ověřovací obrazovka pro zadání OTP kódu. V závislosti na zadané hodnotě se simuluje výsledek ověření:<br/>`1234` = úspěšné ověření (pokračuje se do autorizace, platba je potvrzena)<br/>jakýkoliv jiný kód = ověření zamítnuto, nepokračuje se do autorizace, platba je zamítnuta.
+|**100 (1 Kč) nebo 10000 (100 Kč)**|Simulace **úspěšného** ověření bez nutnosti provádět potvrzení platby zákazníkem. Pro danou kartu **je vyžadováno** provedení otisku prohlížeče. Pokračuje se do autorizace, platba je potvrzena.
+|**200 (2 Kč) nebo 20000 (200 Kč)**|Simulace **neúspěšného** ověření (bez nutnosti provádět potvrzení platby zákazníkem). Pro danou kartu **je vyžadováno** provedení otisku prohlížeče. Nepokračuje se do autorizace, platba je zamítnuta.
+|**300 (3 Kč) nebo 30000 (300 Kč)**|Simulace **úspěšného** ověření bez nutnosti provádět potvrzení platby zákazníkem. Pro danou kartu **není vyžadováno** provedení otisku prohlížeče. Pokračuje se do autorizace, platba je potvrzena.
+|**400 (4 Kč) nebo 40000 (400 Kč)**|Simulace **neúspěšného** ověření (bez nutnosti provádět potvrzení platby zákazníkem). Pro danou kartu **není vyžadováno** provedení otisku prohlížeče. Nepokračuje se do autorizace, platba je zamítnuta.
+|**500 (5 Kč) nebo 50000 (500 Kč)**|Simulace ověření platby včetně potvrzení platby zákazníkem. Pro danou kartu **není vyžadováno** provedení otisku prohlížeče. Zákazníkovi se zobrazí ověřovací obrazovka pro zadání OTP kódu. V závislosti na zadané hodnotě se simuluje výsledek ověření:<br/>`1234` = úspěšné ověření (pokračuje se do autorizace, platba je potvrzena)<br/>jakýkoliv jiný kód = ověření zamítnuto, nepokračuje se do autorizace, platba je zamítnuta.
 |**XXX**|Jakákoliv částka odlišná od výše uvedených simuluje ověření platby včetně potvrzení platby zákazníkem. Pro danou kartu **je vyžadováno** provedení otisku prohlížeče. Zákazníkovi se zobrazí ověřovací obrazovka pro zadání OTP kódu. V závislosti na zadané hodnotě se simuluje výsledek ověření:<br/>`1234` = úspěšné ověření (pokračuje se do autorizace, platba je potvrzena)<br/>jakýkoliv jiný kód = ověření zamítnuto, nepokračuje se do autorizace, platba je zamítnuta.
 
 
