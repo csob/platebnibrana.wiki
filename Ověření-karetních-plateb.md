@@ -26,7 +26,7 @@ Datovou strukturu, kterou API platební brány využívá k přenosu dodatečný
 
 ## Výjimka ze silného ověření pro platby nízkých částek <a name="auth-exemptions">&nbsp;</a>
 
-Pro transakce pod 500 Kč je možné požádat vydavatele karty o neověření transakce. Cílem je urychlit platbu, která je pro obchodníka (například na základě jeho znalostí chování zákazníka) spojena s malým rizikem. Pokud vydavatel karty žádost akceptuje, transakce je autorizována bez ověření. Pokud žádost není vydavatelem akceptována (např. z důvodu překročení povoleného počtu po sobě jdoucích transakcí bez ověření), pak si vydavatel vyžádá provedení ověření s potvrzením zákazníkem. 
+Pro transakce pod 700 Kč je možné požádat vydavatele karty o neověření transakce. Cílem je urychlit platbu, která je pro obchodníka (například na základě jeho znalostí chování zákazníka) spojena s malým rizikem. Pokud vydavatel karty žádost akceptuje, transakce je autorizována bez ověření. Pokud žádost není vydavatelem akceptována (např. z důvodu překročení povoleného počtu po sobě jdoucích transakcí bez ověření), pak si vydavatel vyžádá provedení ověření s potvrzením zákazníkem. 
 
 Chcete-li využívat výjimku pro neověřování plateb nízkých částek, kontaktujte prosím akceptacekaret@csob.cz. Tato služba není aktivní automaticky. Při využití této výjimky přebírá rizika transakce obchodník, který není chráněn před reklamací transakce zákazníkem. Platební brána proto neaplikuje výjimku ze silného ověření na každou transakci automaticky a obchodník o ni žádá dle svého uvážení při inicializaci transakce pomocí API funkce [`payment/init`](Základní-metody#payment-init-operation).
 
