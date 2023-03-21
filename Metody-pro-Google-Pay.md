@@ -406,6 +406,7 @@ Operace provede založení Google Pay platby pro googlepay@shop, volá se po zí
 |order   |*Object*|Dodatečná data o nákupu týkající se objednávky. Viz detailní popis struktury  [`order`](Dodatečná-data-o-nákupu#order).
 |sdkUsed |*Boolean*|Indikuje, zda je ověření platby prováděno přes 3DS SDK (v případě mobilní aplikace) nebo ne (platba přes prohlížeč). Povolené hodnoty: `true` / `false`. Defaultní hodnota: `false`.
 |merchantData|String|Libovolná pomocná data, která předává obchodník na bránu, musí být kódována v BASE64. Maximální délka po zakódování je 255 znaků.
+|language|*String*|Preferovaná jazyková mutace, která se použije v případě, že se provádí potvrzení platby. Povolené hodnoty: `cs`,`en`,`de`,`fr`,`hu`,`it`,`ja`,`pl`,`pt`,`ro`,`ru`,`sk`,`es`,`tr`,`vi`,`hr`,`sl`,`sv`.
 |ttlSec |*Number*|Nastavení životnosti platby, v sekundách, min. povolená hodnota 300, max. povolená hodnota 1800 (5-30 min). Defaultní hodnota: 1800. Životnost platby je počítána od okamžiku provolání `googlepay/init`.
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64.
 
