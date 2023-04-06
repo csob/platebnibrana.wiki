@@ -117,11 +117,11 @@ Apple umožňuje integrovat Apple Pay do e-shopu obchodníka buď pomocí **Paym
 
 Ukázka integrace *Apple Pay JS* je k dispozici na [https://applepaydemo.apple.com/](https://applepaydemo.apple.com/) - je zde uveden detailní popis integrace obslužného javascriptu pro Apple Pay platbu. Obchodník musí na straně e-shopu v rámci obslužného js nastavit parametry platby (cena, košík, akceptované karty apod.) a dále musí naimplementovat dva endpointy pro založení Apple Pay Session a pro autorizaci platby.
 
-### Implementace endpointu pro založení Apple Pay Session <a name="apple-pay-session">&nbsp;</a>
+### Implementace endpointu pro založení Apple Pay Session
 
 Obchodník implementuje na straně e-shopu endpoint pro založení *Apple Pay Session*. Provede *https* požadavek na *validationUrl* získanou z requestu (volá se na server Apple, který provede validaci požadavku a vytvoří *Apple Pay Session*), pro ustanovení spojení je vyžadován klientský certifikát (viz [Apple Pay Merchant Identity Certificate](Apple-Pay#generate-apple-pay-merchant-identity-cert). Viz také [Apple dokumentace](https://developer.apple.com/documentation/apple_pay_on_the_web/apple_pay_js_api/requesting_an_apple_pay_payment_session).
 
-### Implementace endpointu pro poslání autorizačního požadavku
+### Implementace endpointu pro poslání autorizačního požadavku <a name="apple-pay-an-endpoint-to-send-an-authorization-request-implementation">&nbsp;</a>
 
 Obchodník implementuje na straně e-shopu endpoint, přes který provádí zpracování autorizačního požadavku. Přijatá data ve formátu JSON mají následující strukturu (hodnoty jednotlivých atributů jsou pro přehlednost zkráceny):
 
