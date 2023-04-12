@@ -57,7 +57,7 @@ V současné době jsou podporovány verze 1.0, 1.5, 1.6, 1.7, 1.8 a 1.9. Ukonč
 | 1.6 | 04/2016 | 10/2019 | 1.4.2023 |Přidává datum zaúčtování (extension), umožňuje nastavit životnost transakce na bráně a možnost multibrandingu na jednom merchantID (více barevných schémat, logotypů).
 | 1.7 | 01/2017 | 10/2019 | 1.5.2023 |Přidává podporu [platebního tlačítka ČSOB](Platební-tlačítko-ČSOB) (jako náhradu systému PaySec). Paralelně byla spouštěna podpora EET, která byla dostupná v eAPI 1.6, 1.7 a 1.8. API ve verzi 1.9 EET již nepodporuje, provoz EET ukončen k 31.12.2022.
 | 1.8 | 10/2019 | 04/2022 | n/a |Přidává podporu Apple Pay, mallpay, Platby na míru, mění algoritmus podpisu na SHA-256 a přidává povinnost předávat klientskou IP adresu při OneClick platbě. V rámci operace [`payment/init`](Základní-metody#payment-init-operation) byl zrušen parametr `description` (mění se tím i výpočet podpisu). Od 1.2.2023 je Apple Pay platba [povolena](API-Sunset) jen pro eAPI 1.9.
-| 1.9 | 04/2022 | n/a | n/a |Přidává podporu Google Pay, Platby na splátky, vylepšené ověřování pomocí 3D Secure 2 a vylepšené zabezpečení Apple Pay. Již nepodporuje rozšíření pro EET (provoz ve starších verzích ukončen k 31.12.2022).
+| 1.9 | 04/2022 | n/a | n/a |Přidává podporu Google Pay a vylepšené ověřování pomocí 3D Secure 2 a vylepšené zabezpečení Apple Pay. Již nepodporuje rozšíření pro EET (provoz ve starších verzích ukončen k 31.12.2022).
 
 Při nové implementaci doporučujeme vždy zvolit nejnovější dostupnou verzi API. Zejména při výrazných vylepšeních funkcí budou starší verze omezovány, protože nové verze eAPI budou reagovat mimo jiné na změny v povinných pravidlech karetních asociací. 
 
