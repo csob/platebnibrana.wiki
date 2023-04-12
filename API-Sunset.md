@@ -1,4 +1,4 @@
-Platební brána umožňuje obchodníkům zakládat transakce pomocí eAPI rozhraní, které je historicky dostupné v několika verzích (Legacy API, eAPI 1.0, 1.5, 1.6, 1.7, 1.8, 1.9) 
+Platební brána umožňuje obchodníkům zakládat transakce pomocí eAPI rozhraní, které je historicky dostupné v několika verzích (Legacy API, eAPI 1.0, 1.5, 1.6, 1.7, 1.8, 1.9). 
 
 Vzhledem k požadavkům na ověřování transakcí, které vyplývají z regulatorik (např. PSD2) a z požadavků kartových schémat (především Mastercard a VISA), budou starší verze eAPI, které neumožňují provést plnohodnotné ověření transakce, postupně ukončovány. Z tohoto důvodu doporučujeme co nejdříve zmigrovat na nejnovější dostupnou verzi [eAPI 1.9](https://github.com/csob/platebnibrana/wiki).
 
