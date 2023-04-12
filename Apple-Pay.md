@@ -42,11 +42,11 @@ Platby Apple Pay jsou ověřené Face ID, Touch ID nebo na hodinkách Apple Watc
 Pro Apple Pay platby v nativních mobilních aplikacích je možné použít mobilní SDK, které je globálně technicky standardizováno na platformě EMV. Toto SDK sbírá technická data o zařízení uživatele (pro rizikovou analýzu vydavatele karty). 
 SDK není vázané na platební bránu a můžete tak použít jakékoli SDK s EMV certifikací. Seznam jejich poskytovatelů najdete [v seznamu](https://www.emvco.com/approved-registered/approved-products/?action=search_products&px_search=&emvco_product_3dsecure%5B%5D=3ds-sdk-products). ČSOB pracuje s mobilním SDK společnosti NetCetera – budete-li o něj mít zájem, kontaktujte, prosím, akceptacekaret@csob.cz. Předávání výstupů z SDK a získávání parametrů pro SDK z platební brány najdete v [technické specifikaci Apple Pay plateb](Metody-pro-Apple-Pay). 
 
-
 ##  Implementace  - Registrace obchodníka pro Apple Pay
 
-Kromě samotné integrace s platební bránou je nutné registrovat se jako obchodník u Applu a vytvořit dva certifikáty. První certifikát si vytvoříte sami, pro druhý si vygenerujete žádost (certificate request) v systému [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/), předáte ji Applu k vytvoření certifikátu a výsledek nahrajete zpět do systému [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/). Tento certifikát bude zabezpečovat platební údaje mezi Apple Pay a platební bránou.
+Kromě samotné integrace s platební bránou je nutné registrovat se jako obchodník u Applu na [https://developer.apple.com/](https://developer.apple.com/). Součástí registrace je i úhrada ročního členství. Podmínky registrace najdete [zde](https://developer.apple.com/support/enrollment/).
 
+Následně je zapotřebí vytvořit dva certifikáty. První certifikát si vytvoříte sami, pro druhý si vygenerujete žádost (certificate request) v systému [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/), předáte ji Applu k vytvoření certifikátu a výsledek nahrajete zpět do systému [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/). Tento certifikát bude zabezpečovat platební údaje mezi Apple Pay a platební bránou.
 
 ### Vytvoření Merchant ID
 
