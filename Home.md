@@ -64,9 +64,9 @@ Při nové implementaci doporučujeme vždy zvolit nejnovější dostupnou verzi
 | Funkce | Volání | 1.0 | 1.5 | 1.6 | 1.7 | 1.8 | 1.9
 |:---|:--:|:---:|:---:|:---:|:---:|:---:|:---:
 | Založení platby |`payment/init`|✔️ <sup>1</sup>|✔️ <sup>1</sup>|✔️|✔️|✔️|✔️
-| Opakovaná platba |`payment/recurrent`|–|❌<sup>9</sup>|–|–|–|–
-| Platba na klik |`oneclick/init`|–|–|❌<sup>2,9</sup>|❌<sup>2,9</sup>|❌<sup>9</sup>|✔️
-| Apple Pay |`applepay/init`|–|–|–|–|❌<sup>10</sup>|✔️
+| Opakovaná platba |`payment/recurrent`|–|❌<sup>8</sup>|–|–|–|–
+| Platba na klik |`oneclick/init`|–|–|❌<sup>2,8</sup>|❌<sup>2,8</sup>|❌<sup>8</sup>|✔️
+| Apple Pay |`applepay/init`|–|–|–|–|❌<sup>9</sup>|✔️
 | Google Pay |`googlepay/init`|–|–|–|–|–|✔️
 | Platba na míru |`payment/init`|–|–|–|–|✔️|✔️
 | mallpay (resp. Skip Pay) |`mallpay/init`|–|–|–|–|✔️|✔️
@@ -93,9 +93,9 @@ _6) od [eAPI 1.8](Základní-metody#echo-operation) byla operace `customer/info`
 
 _7) EET rozšíření není od verze 1.9 podporováno. Ve verzích 1.6, 1.7 a 1.8 byla podpora ukončena k 31.12.2022._
 
-_9) Ukončení OneClick plateb pro eAPI 1.8 a nižší (všechny OneClick šablony vytvořené ve starších verzích eAPI lze použít v eAPI 1.9)_
+_8) Ukončení OneClick plateb pro eAPI 1.8 a nižší (všechny OneClick šablony vytvořené ve starších verzích eAPI lze použít v eAPI 1.9)_
 
-_10) Ukončení platební metody Apple Pay integrované přímo do e-shopu obchodníka (applepay@shop) pro eAPI 1.8 a nižší_
+_9) Ukončení platební metody Apple Pay integrované přímo do e-shopu obchodníka (applepay@shop) pro eAPI 1.8 a nižší_
 
 ## Chcete si jen zkusit, jak brána funguje?
 
