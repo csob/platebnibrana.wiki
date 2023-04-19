@@ -77,7 +77,7 @@ Ukázka načítání klíče pro podepisování a ověřování podpisu je [v sa
 
 ## Při odeslání payment/process se vrací http status 404, not found
 
-Operace [`payment/process`](https://github.com/csob/paymentgateway/wiki/Z%C3%A1kladn%C3%AD-metody#metoda-paymentprocess-) se volá pomocí http metody `GET`. Zkontrolujte, zda je poslední část url - parametr `signature` - "URL encoded". Vzhledem k tomu, že podpis požadavku je přenášen v kódování Base64, obsahuje pravděpodobně i znak `/`. Platební brána takto nesprávně formátovaný požadavek nepřijme (nemůže načíst správně parametr `signature`).
+Operace [`payment/process`](Zakladni-metody#payment-process-operation) se volá pomocí http metody `GET`. Zkontrolujte, zda je poslední část url - parametr `signature` - "URL encoded". Vzhledem k tomu, že podpis požadavku je přenášen v kódování Base64, obsahuje pravděpodobně i znak `/`. Platební brána takto nesprávně formátovaný požadavek nepřijme (nemůže načíst správně parametr `signature`).
 
 ## Jaké časové pásmo použít pro vyplnění hodnoty parametru dttm?
 
