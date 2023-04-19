@@ -25,16 +25,19 @@ Ve verzi v1.0, v1.5, v1.6, v1.7, v1.8 a v1.9 musí být v košíku nejméně jed
 Pozor na správné zformátování položek košíku, platební brána očekává pro parametr `cart` seznam prvků, tzn. položky musí být uzavřeny v `[` a `]`, a to i v případě, že košík obsahuje jen jednu položku.
 
 správně: 
+
 ```
 "cart":[ { "name":"Rezervace", "quantity":1, "amount":10000 } ]
 ```
 
 špatně: 
+
 ```
 "cart": { "name":"Rezervace", "quantity":1, "amount":10000 }
 ```
 
 Pozor na formátování parametru extensions pro EET, je třeba jej formátovat také jako pole a ne jako objekt. 
+
 ```
 "extensions":[ { "extension": "eetV3", "dttm": "20170125131559", "data": { "premiseId": 181, "cashRegisterId": "00/2535/CN58", "totalPrice": 17896.00 }, "signature": "base64-encoded-extension-signature" } ]
 ```
@@ -77,16 +80,21 @@ Ukázka načítání klíče pro podepisování a ověřování podpisu je [v sa
 Operace [`payment/process`](https://github.com/csob/paymentgateway/wiki/Z%C3%A1kladn%C3%AD-metody#metoda-paymentprocess-) se volá pomocí http metody `GET`. Zkontrolujte, zda je poslední část url - parametr `signature` - "URL encoded". Vzhledem k tomu, že podpis požadavku je přenášen v kódování Base64, obsahuje pravděpodobně i znak `/`. Platební brána takto nesprávně formátovaný požadavek nepřijme (nemůže načíst správně parametr `signature`).
 
 ## Jaké časové pásmo použít pro vyplnění hodnoty parametru dttm?
+
 Pro parametr `dttm` posílaný v požadavcích na platební bránu vyplňte hodnotu pro [časové pásmo `CET/CEST`](Volání-rozhraní-eAPI#dttm-validation). Stejné časové pásmo je použito pro vyplnění parametru `dttm` v odpovědích z platební brány. Přínosem pro obchodníka bude snazší orientace při dohledávání případných problémů v odesílaných požadavcích. Tento parametr je primárně použit pro výpočet podpisu.
 
 ## Jaké kódování použít pro české znaky v JSON datech?
+
 Texty předávané v JSON požadavcích je potřeba kódovat v UTF-8.
 
 ## Založení platby proběhne neúspěšně z důvodu chybové SSL hlášky?
+
 Je možné, že používáte nepodporovanou/starou verzi openssl, případně kryptografické protokoly SSL v2/v3, TLS v1.0 nebo TLS v1.1. Doporučujeme tedy aktualizovat verzi OpenSSL s podporou nejméně TLS v1.2 v případě výskytu níže uvedené hlášky.
+
 ```
 reason: error:14077410:SSL routines:SSL23 _GET_SERVER_HELLO:sslv3 alert handshake failure
 ```
+
 Integrace - TLS v1.2 vyžadováno od 12/2017
 
 Produkce - TLS v1.2 vyžadováno od 07/2018
@@ -109,12 +117,12 @@ Konec platnosti serverového certifikátu je je 27. července 2023. Měsíc pře
 
 Aktuální certifikát je možné nalézt na [https://api.platebnibrana.csob.cz](https://api.platebnibrana.csob.cz/api).
 
-
 ## Transakce platebním tlačítkem ČSOB je klientem z účtu zaplacena, v POS Merchantu ji vidím jako autorizovanou, ale v mém e-shopu je transakce zamítnuta
 
 Transakce platebním tlačítkem má jedno specifikum v životním cyklu - autorizovaná transakce se okamžitě dostane do stavu 8. Je možné, že váš e-shop vyhodnocuje jako "zaplaceno" pouze stavy 4 a 7. Je tedy nutné provést drobný zásah do integrace v e-shopu.
 
 ## Vygenerovaný klíč nelze automaticky stáhnout v Safari prohlížeči
+
 Místo stažení se vygenerovaný klíč v [keygen aplikaci](https://platebnibrana.csob.cz/keygen/) ve starších verzích prohlížeče Safari pouze zobrazí na stránce. Pokud nemůžete aktualizovat na novější verzi Safari, doporučujeme manuálně uložit pomocí ⌘+S.
 
 ## 3DS SDK vrátí Error Code 1310, Error Message "Failed verification of certificate chain from acsSignedContent" na integračním prostředí
