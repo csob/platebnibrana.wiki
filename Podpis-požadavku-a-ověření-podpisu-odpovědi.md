@@ -173,7 +173,7 @@ Postup ověření podpisu odpovědi <a name="response-verification">&nbsp;</a>
 
 V odpovědích z platební brány s http response kódem `200` je vždy vrácen podpis obsažený v parametru `signature` (detailnější popis viz [Volání rozhraní eAPI](Volání-rozhraní-eAPI)).
 
-Podobně jako u vytvoření podpisu požadavku se pro ověření podpisu odpovědi z jednotlivých položek odpovědi vytvoří `RETEZEC_ZPRAVY` a pro ověření podpisu se použije veřejný klíč platební brány. Ten lze získat z informačního portálu platební brány.
+Podobně jako u vytvoření podpisu požadavku se pro ověření podpisu odpovědi z jednotlivých položek odpovědi vytvoří `RETEZEC_ZPRAVY` a pro ověření podpisu se použije [veřejný klíč](https://github.com/csob/platebnibrana/tree/main/keys) platební brány.
 
 Pro následující odpověď pro založení platby pomocí `payment/init`
 ```JSON
