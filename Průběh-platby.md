@@ -58,7 +58,7 @@ Platební brána v případě neúspěchu platby kartou plátce ihned neodsoudí
 Jednotlivé kroky platebního procesu <a name="trx-process-steps">&nbsp;</a>
 ---
 **Založení platby:** [`payment/init`](Základní-metody#payment-init-operation)
-V okamžiku, kdy je na e-shopu iniciována koncová fáze nákupu, přechází se k platbě a je vybrána metoda platby kartou, e-shop zakládá platbu na platební bráně. Kromě standardních údajů, jako je vlastní identifikace obchodníka, částka a *referenční číslo objednávky*, může e-shop zaslat do platební brány také detail nákupu včetně položek košíku. Tím se výrazně zpřehlední platební proces a zvýší důvěra zákazníka v korektní průběh operací na e-shopu a platební bráně.
+V okamžiku, kdy je na e-shopu iniciována koncová fáze nákupu, přechází se k platbě a je vybrána metoda platby kartou, e-shop zakládá platbu na platební bráně. Kromě standardních údajů, jako je vlastní identifikace obchodníka, částka a *referenční číslo objednávky*, může e-shop zaslat do platební brány také detail nákupu včetně jedné, nebo dvou položek košíku dle [`payment/init`](Základní-metody#payment-init-operation) specifikace. Tím se výrazně zpřehlední platební proces a zvýší důvěra zákazníka v korektní průběh operací na e-shopu a platební bráně.
 
 *Referenční číslo objednávky* přiděluje e-shop obchodníka. Ve výsledku se referenční číslo objednávky objeví na výpisu transakcí z banky. Použije se tedy v systému obchodníka (účetnictví) pro párování plateb e-shopu proti bankovnímu účtu, a musí tedy splňovat podmínku variabilního symbolu - numerickou hodnotu o maximálně deseti místech. V aplikaci [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) je referenční číslo objednávky zobrazeno ve sloupci *Variabilní symbol*.
 
