@@ -6,7 +6,7 @@ OneClick platba umožňuje stálým zákazníkům platit výrazně pohodlněji a
 
 ## Vytvoření šablony OneClick platby
 
-Úvodní platba probíhá velice podobně jako běžná platba kartou na platební bráně. Jen s tím rozdílem, že v e-shopu si zákazník vybere uložení karty pro příští platby. Tento souhlas je bezpodmínečně nutné získat a současně není povolené souhlas skrývat – souhlas musí vždy proběhnout aktivní volbou klienta (nejsou povolené "defaultně zaškrtnuté checkboxy"). Po získání souhlasu indikujete platební bráně při založení platby, že chcete založit šablonu pro OneClick platbu (viz také dokumentace API funkce [`oneclick/init`](Metody-pro-OneClick-platbu#oneclick-init-operation)).
+Úvodní platba probíhá velice podobně jako běžná platba kartou na platební bráně. Jen s tím rozdílem, že v e-shopu si zákazník vybere uložení karty pro příští platby. Tento souhlas je bezpodmínečně nutné získat a současně není povolené souhlas skrývat – souhlas musí vždy proběhnout aktivní volbou klienta (nejsou povolené "defaultně zaškrtnuté checkboxy"). Po získání souhlasu indikujete platební bráně při založení platby, že chcete založit šablonu pro OneClick platbu (viz také dokumentace API funkce [`payment/init`](Základní-metody#payment-init-operation)).
 Je-li tato úvodní platba úspěšně autorizována, založí platební brána šablonu, kterou identifikuje pomocí payID úvodní platby.
 
 ## Využití šablony OneClick platby pro platby bez přesměrování na platební bránu a bez zadávání čísla karty
