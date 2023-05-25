@@ -589,7 +589,7 @@ Voláním operace je zažádáno o návrat prostředků nazpět plátci. Aplikuj
 |**payId**		|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci `mallpay/init`).
 |**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu `YYYYMMDDHHMMSS`.
 |amount		|*Number*|Požadovaná částka pro částečnou vratku v setinách základní měny; pro úplnou vratku nepovinné.
-|**refundedItems**|*Array*|Údaje o vrácených položkách objednávky, popis [viz datová struktura item reference](Metody-pro-platbu-Skip-Pay#item-reference); povinné pro částečnou i úplnou vratku. Suma cen vracených položek musí odpovídat parametru `amount`.
+|**refundedItems**|*Array*|Údaje o vrácených položkách objednávky, popis [viz datová struktura item reference](Metody-pro-platbu-Skip-Pay#item-reference); povinné pro částečnou i úplnou vratku.
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64.
 
 ------
