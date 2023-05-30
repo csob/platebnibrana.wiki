@@ -55,6 +55,7 @@ Do příslušné části html stránky e-shopu je potřeba vložit odkaz na plat
 <a href="/my-eshop/payment-button-handler-csob">
   <img src="https://platebnibrana.csob.cz/images/pay-csob-cz-160x36.png" alt="Okamžitá platba ČSOB">
 </a>
+```
 
 #### Endpoint pro obsloužení kliknutí na platební tlačítko
 
