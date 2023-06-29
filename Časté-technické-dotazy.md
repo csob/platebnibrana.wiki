@@ -146,3 +146,12 @@ xTVhVIjwf7zxFemhW1ADOCg+Rv5SuakQjlR7Q2hKk0d7S/4urcEWRJABf4b4RsWJ/p7KJlBHRYSIX2z
 DOKfsBRly5VIJhSgU9+gqztybhmTaBkapilSLSBNR0tTAeDZWlHz4Lbfx0IqF9FE4AukC4Lyqj6n/xg
 Nvs8PfBjNaTLluIw==
 ```
+
+## Otisk zařízení, struktura fingerprint
+
+Struktura _fingerprint_ se v API používá na dvou místech:
+
+- fingerprint struktura se vrací v response na _init_ volání v případě, že vydavatel karty vyžaduje provedení otisku prohlížeče (`actions.fingerprint.browserInit`) nebo pokud je v rámci SDK potřeba provést jeho inicializaci (`actions.fingerprint.sdkInit`)
+- fingerprint struktura se posílá v požadavku na process volání. Jedná se o dodatečná data pro ověření platby (obsahuje buď informace o browseru, pomocí kterého je platba prováděna nebo se jedná o parametry SDK pro autentizaci platby v rámci mobilní aplikace). Pokud je v operaci `oneclick/init` nastaveno `clientInitiated = true`, je vyplnění struktury fingerprint pro `oneclick/process` povinné. Pro `applepay/process` a `googlepay/process` je vyplnění struktury fingerprint povinné vždy.
+
+V případě platby pomocí prohlížeče je na rozhodnutí vydavatele karty, zda se má provést otisk prohlížeče (je nutné jej provést pouze v případě, kdy se vrátí v response na _init_ volání příslušná `actions.fingerprint.browserInit`). Přestože otisk prohlížeče není vydavatelem karty vyžadován, má obchodník povinnost zaslat potřebné údaje pro 3DS ověření v rámci požadavku na _process_ volání. Dodatečná data pro ověření, tj. vyčtení potřebných proměnných (viz [dokumentace](https://github.com/csob/platebnibrana/wiki/Metody-pro-OneClick-platbu#fingerprint-browser)) je tedy nutné provést obchodníkem na straně eshopu, získaná data následně použít pro naplnění `fingerprint.browser` struktury v _process_ volání).
