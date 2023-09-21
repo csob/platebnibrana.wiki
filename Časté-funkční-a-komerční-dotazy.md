@@ -45,7 +45,7 @@ Ano, většina účetních programů podporuje import karetních výpisů v XML 
 
 ### Je možné strhnout klientovi peníze z karty až při odeslání zboží a současně mít garanci platby již v okamžiku objednávky?
 
-Jistě. U každé transakce můžete nastavit, zda se má transakce poslat do zúčtování automaticky na konci dne, nebo manuálně. V případě manuální uzávěrky jsou prostředky garantovány (blokovány) po dobu sedmi dní, během kterých je nutné platbu uzavřít buď v systému [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/), nebo pomocí API platební brány.
+Jistě. U každé transakce můžete nastavit, zda se má transakce poslat do zúčtování automaticky na konci dne, nebo manuálně. V případě manuální uzávěrky jsou prostředky garantovány (blokovány) po dobu tří dnů, během kterých je nutné platbu uzavřít buď v systému [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/), nebo pomocí API platební brány.
 
 ### Transakce platebním tlačítkem ČSOB je klientem z účtu zaplacena, v ČSOB POS Merchant ji vidím jako autorizovanou, ale v mém e-shopu je transakce zamítnutá. 
 
