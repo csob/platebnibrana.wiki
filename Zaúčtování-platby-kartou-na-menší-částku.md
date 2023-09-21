@@ -1,4 +1,4 @@
-Platební brána umožňuje zúčtovat zákazníkovi nižší částku, než byla částka autorizovaná a ověřená při platbě. Autorizovaná částka je na 7 dní zablokovaná na účtu zákazníka, tj. platba je po tuto dobu pro obchodníka garantovaná.
+Platební brána umožňuje zúčtovat zákazníkovi nižší částku, než byla částka autorizovaná a ověřená při platbě. Autorizovaná částka je na 3 dny zablokovaná na účtu zákazníka, tj. platba je po tuto dobu pro obchodníka garantovaná.
 
 ## Možnosti využití 
 
@@ -10,7 +10,7 @@ Zaúčtování nižší částky typicky využijete v situacích, kdy není pře
 Při zakládání transakce na platební bránu (metoda [`payment/init`](Základní-metody#payment-init-operation)) zvolte manuální uzavření transakce (parametr `closePayment` nastavte na `false`). 
 Až budete znát přesnou cenu, pošlete transakci do zúčtování pomocí funkce [`payment/close`](Základní-metody#payment-close-operation). Do parametru `amount` uveďte přesnou cenu. Ta bude zákazníkovi zúčtována (“stržena” z účtu karty).
 
-Pozor! Uzavření transakce (její odeslání do zúčtování) je nutné provést do 7 kalendářních dní od autorizace platby. Jinak platba na platební bráně zaniká a není možné získat peníze od zákazníka.
+Pozor! Uzavření transakce (její odeslání do zúčtování) je nutné provést do 3 kalendářních dní od autorizace platby. Jinak platba na platební bráně zaniká a není možné získat peníze od zákazníka.
 
 
 ## Dostupnost funkce 
