@@ -64,7 +64,13 @@ Po dokončení všech testovacích scénářů je nutné potvrdit dokončení t�
 
 ## Aktivace produkčního přístupu 
 
-Po kontrole úspěšného provedení testů vás budeme informovat o aktivaci produkčního přístupu. Od tohoto momentu můžete provádět "ostré" platby. Nezapomeňte si překonfigurovat volání platební brány z integračního prostředí (`https://iapi.iplatebnibrana.csob.cz/`) na produkční platební bránu (`https://api.platebnibrana.csob.cz/`).
+Po kontrole úspěšného provedení testů vás budeme informovat o aktivaci produkčního přístupu. Od tohoto momentu můžete provádět "ostré" platby. Nezapomeňte provést následující kroky: 
+
+- překonfigurovat URL pro volání API platební brány z integračního prostředí (`https://iapi.iplatebnibrana.csob.cz`) na produkční platební bránu (`https://api.platebnibrana.csob.cz`). 
+- zkontrolovat, že se pro produkci používá produkční privátní klíč obchodníka určený pro podpis požadavků 
+- zkontrolovat, že se pro produkci používá produkční [public klíč](https://github.com/csob/platebnibrana/tree/main/keys) platební brány určený pro ověření podpisu odpovědí z platební brány 
+- pokud obchodník používá applepay@shop, zkontrolovat, že se pro produkci používá produkční konfigurace (tzn. merchantID, Apple Pay payment processing certificate apod, viz popis [Apple Pay](https://github.com/csob/platebnibrana/wiki/Apple-Pay) platební metody) 
+- pokud obchodník používá googlepay@shop, zkontrolovat, že se pro produkci používá produkční konfigurace (viz popis [Google Pay](https://github.com/csob/platebnibrana/wiki/Google-Pay) platební metody) 
 
 ## Test v produkci
 
