@@ -375,7 +375,7 @@ function processPayment(paymentData) {
   // show returned data in developer console for debugging
   console.log(paymentData);
   // @todo pass payment data response to the payment gateway to process payment
-  // encode paymentData into base64 and send it as payload parametr within googlepay/init call
+  // encode paymentData.paymentMethodData.tokenizationData.token into base64 and send it as payload parametr within googlepay/init call
 }
 </script>
 <script async
@@ -399,7 +399,7 @@ Operace provede založení Google Pay platby pro googlepay@shop, volá se po zí
 |**totalAmount**|*Number*|Celková cena v setinách základní měny. Obchodník může nastavit celkovou cenu, která reflektuje způsob dopravy na základě adresy získané z Google Pay apod. Tato hodnota bude poslána do autorizace na platební bráně jako finální celková částka k zaplacení. Cena musí být stejná nebo menší jak částka autentizovaná držitelem karty v Google Pay.
 |**currency**	|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `RON`, `NOK`, `SEK`.
 |closePayment|*Boolean*|Indikuje, zda má být platba automaticky zahrnuta do uzávěrky a proplacena. Povolené hodnoty: `true` / `false`. Od verze 1.9 nepovinný parametr, defaultní hodnota: `true`.
-|**payload**|*String*|Data ve formátu JSON přijatá obchodníkem v e-shopu v rámci Google Pay obchodník kóduje jako BASE64 a následně předává v parametru payload. Payment data obsahují Google Pay Payment Token potřebný pro autorizaci platby na platební bráně.
+|**payload**|*String*|Data ve formátu JSON (paymentData.paymentMethodData.tokenizationData.token) přijatá obchodníkem v e-shopu v rámci Google Pay obchodník kóduje jako BASE64 a následně předává v parametru payload. Payment data obsahují Google Pay Payment Token potřebný pro autorizaci platby na platební bráně.
 |**returnUrl** |*String*|URL adresa, na kterou bude klient přesměrován zpět do e-shopu po dokončení platby v případě, že u platby je vyžadováno potvrzení v rámci ověření platby. Maximální délka 300 znaků. Při přesměrování zpět na e-shop se předává stejná [sada parametrů](Základní-metody#eshop-return-params) jako v případě návratu z platební brány při platbě kartou.
 |**returnMethod** |*String*|Metoda návratu na URL adresu e-shopu. Povolené hodnoty `POST`, `GET`. Doporučená metoda je `POST`.
 |customer   |*Object*|Dodatečná data o nákupu týkající se zákazníka. Viz detailní popis struktury [`customer`](Dodatečná-data-o-nákupu#customer).
