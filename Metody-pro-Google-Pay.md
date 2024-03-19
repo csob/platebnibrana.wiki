@@ -77,8 +77,8 @@ Popis parametrů objektu `initParams`, obchodník dané hodnoty v nezměněné p
 |**billingAddressParametersFormat**|*String*|Formát vrácené fakturační adresy, bude předvyplněno na základě nastavení platební brány, příklad: `FULL`.
 |**tokenizationSpecificationType**|*String*|Určuje způsob zpracování platebních dat, bude předvyplněno na základě nastavení platební brány, příklad: `PAYMENT_GATEWAY`.
 |**gateway**|*String*|Identifikátor platební brány / providera registrovaného u Google, pomocí kterého je provedena vlastní autorizace platby.
-|**gatewayMerchantId**|*String*| Identifikátor obchodníka přidělený společností Google po dokončení registrace obchodníka (poznámka: popisky pro gatewayMerchantId a googlepayMerchantId byly chybné - popisky byly prohozeny, v js ukázce uvedené níže byly nicméně použity správně. Opraveno 01/2024).
-|**googlepayMerchantId**|*String*| Identifikátor obchodníka přidělený platební bránou, používá se pro kontrolu konzistence předávaného payloadu (poznámka: popisky pro gatewayMerchantId a googlepayMerchantId byly chybné - popisky byly prohozeny, v js ukázce uvedené níže byly nicméně použity správně. Opraveno 01/2024).
+|**gatewayMerchantId**|*String*| Identifikátor obchodníka přidělený platební bránou, používá se pro kontrolu konzistence předávaného payloadu.
+|**googlepayMerchantId**|*String*| Identifikátor obchodníka přidělený společností Google po dokončení registrace obchodníka.
 |**merchantName**|*String*|Název obchodníka, který se zobrazuje v GooglePay peněžence pro zaplacení dané platby.
 |**environment**|*String*|Určuje prostředí, ve kterém je platba odehrává, možné hodnoty jsou `TEST`, `PRODUCTION`.
 |**totalPriceStatus**|*String*|Typ předávané ceny, bude přednastaveno platební bránou na hodnotu `FINAL`.
@@ -104,8 +104,8 @@ Popis parametrů objektu `initParams`, obchodník dané hodnoty v nezměněné p
     "billingAddressParametersFormat": "FULL",
     "tokenizationSpecificationType": "PAYMENT_GATEWAY",
     "gateway":"csob",
-    "gatewayMerchantId":"01234567890123456789",
-    "googlepayMerchantId":"M1MIPS0000",
+    "gatewayMerchantId":"M1MIPS0000",
+    "googlepayMerchantId":"01234567890123456789",
     "merchantName":"Váš obchod, a.s.",
     "environment":"TEST",
     "totalPriceStatus":"FINAL",
