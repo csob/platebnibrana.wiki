@@ -161,7 +161,6 @@ Operace založí OneClick platbu. Podmínkou je existence OneClick šablony, kte
 |actions|*Object*|Struktura pro předání potřebných dat pro provedení _otisku zařízení_.  Viz struktura [actions](Metody-pro-OneClick-platbu#actions).
 |**signature**|*String*|Podpis odpovědi, kódováno v BASE64.
 
-
 --------
 ### <i class="icon-refresh"></i>`actions` data <a name="actions">&nbsp;</a>
 
@@ -295,6 +294,8 @@ Parametry pro spuštění _potvrzení_ v rámci _ověření platby_ pomocí 3DS 
 
 V případě nevalidního požadavku vrací platební brána odpověď obsahující popis chyby. Detailní popis je uveden na stránce [Volání rozhraní eAPI](Volání-rozhraní-eAPI).
 
+V případě, že se v response vrátí chyba `"resultCode":900,"resultMessage":"Unable to load card for oneclick/init"`,
+zkuste prosím danou operaci po uplynutí několika sekund opakovat. Jedná se o dočasnou nedostupnost návazného systému.
 
 --------
 ### <i class="icon-refresh"></i>Metoda `oneclick/process` <a name="oneclick-process-operation">&nbsp;</a>
@@ -472,3 +473,6 @@ Obchodník předává v požadavku parametry poté, co se provedla inicializace 
 Výsledek ověření a následné autorizace je potřeba zjistit následným voláním `payment/status`. Doba zpracování se může lišit v závislosti na tom, zda je vyžadováno potvrzení platby v rámci jejího ověření: 
 - pokud potvrzení není vyžadováno, je doporučená doba volání je 2-3 vteřiny po volání `oneclick/process`, pokud je stav platby stále `2` (platba probíhá), doporučujeme periodicky volat v intervalu 5 vteřin (celková doba autorizace závisí na zpracování požadavku v systémech VISA/MC a může být v nejhorším případě až 60 vteřin).
 - pokud je potvrzení vyžadováno, může trvat řádově minuty, než je zákazníkem platba potvrzena a vydavatel karty dokončí ověření. V tomto případě doporučujeme volat `payment/status` periodicky v delším intervalu např. 30 vteřin.
+
+V případě, že se v response vrátí chyba `"resultCode":900,"resultMessage":"Unable to load card for oneclick/process"`,
+zkuste prosím danou operaci po uplynutí několika sekund opakovat. Jedná se o dočasnou nedostupnost návazného systému.
