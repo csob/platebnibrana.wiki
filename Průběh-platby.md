@@ -94,7 +94,7 @@ Tuto operaci voláme pouze v případě, že v založení platby máme vypnuto j
 **Žádost o vrácení transakce:** [`payment/refund`](Základní-metody#payment-refund-operation)
 Tuto operaci voláme v případě, že je třeba vrátit prostředky zpět plátci. Příkladem je reklamace zboží, zrušení objednávky nebo odstoupení od koupě na e-shopu v zákonné lhůtě. Od API v1.5 lze provést tzv. částečný refund, vrácená částka je tedy menší než původní autorizovaná částka.
 
-Mikrostavy <a name="status-detail">&nbsp;</a>
+# Mikrostavy <a name="status-detail">&nbsp;</a>
 
 Mikrostavy transakcí přinášejí e-shopu detailnější informace o průběhu nebo stavu zpracování transakce. Použití mikrostavů je nepovinné, jedná se o dodatečnou funkcionalitu. Pro obsluhu transakcí na platební bráně není nutné s mikrostavy pracovat, jako základ stačí pracovat se základními stavy životního cyklu transakce. Platební brána poskytuje mikrostav v odpovědích do e-shopu, které obsahují stav transakce (tj. např. v odpovědi na volání [`payment/status`](Základní-metody#payment-status-operation)).
 
