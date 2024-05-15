@@ -312,7 +312,7 @@ curl -v -X GET https://api.platebnibrana.csob.cz/api/v1.9/payment/status/M1MIPS0
 |**resultCode**|*Number*|Výsledek operace, [viz výčet](Volání-rozhraní-eAPI#operation-return-code).
 |**resultMessage**|*String*|Textový popis výsledku operace.
 |paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](Průběh-platby#trx-life-cycle).
-|authCode|*String*|Autorizační kód platby. Vrací se pouze v případě, že platba je ve stavu Platba potvrzena (4) nebo ve stavu Čekání na zúčtování (7) nebo ve stavu Zúčtováno (8).
+|authCode|*String*|Autorizační kód platby. Vrací se pouze v případě, že platba je ve stavu Platba potvrzena (4), Čekání na zúčtování (7), Zúčtováno (8), Zpracování vrácení (9) nebo ve stavu Platba vrácena (10).
 |statusDetail|*String*|Detailní stav platby (tzv. mikrostav), obsahuje například důvod zamítnutí platby, viz [popis](Průběh-platby#status-detail).
 |actions|*Object*|Struktura pro předání potřebných dat pro provedení _potvrzení_ v rámci _ověření platby_, relevantní pro platební metody oneclick@shop, applepay@shop a googlepay@shop. Viz struktura [actions](Metody-pro-OneClick-platbu#actions).
 |**signature**|*String*|Podpis odpovědi, kódováno v BASE64.
@@ -502,7 +502,7 @@ Od eAPI v1.5 lze provést tzv. částečný refund vyplněním nepovinného para
 |**resultCode**|*Number*|Výsledek operace, [viz výčet](Volání-rozhraní-eAPI#operation-return-code).
 |**resultMessage**|*String*|Textový popis výsledku operace.
 |paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](Průběh-platby#trx-life-cycle).
-|authCode|*String*|Autorizační kód platby. Vrací se pouze v případě, že platba je ve stavu Platba potvrzena (4) nebo ve stavu Čekání na zúčtování (7) nebo ve stavu Zúčtováno (8).
+|authCode|*String*|Autorizační kód platby. Vrací se pouze v případě, že platba je ve stavu Zúčtováno (8), Zpracování vrácení (9) nebo ve stavu Platba vrácena (10).
 |statusDetail|*String*|Detailní stav platby (tzv. mikrostav), obsahuje například důvod zamítnutí platby, viz [popis](Průběh-platby#status-detail).
 |**signature**|*String*|Podpis odpovědi, kódováno v BASE64.
 
