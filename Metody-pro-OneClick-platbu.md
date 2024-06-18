@@ -104,6 +104,7 @@ Operace založí OneClick platbu. Podmínkou je existence OneClick šablony, kte
 |**origPayId** |*String*|PayID dříve vytvořené *OneClick šablony*.
 |**orderNo** |*String*|Referenční číslo objednávky využívané pro párování plateb, které bude uvedeno také na výpisu z banky. Numerická hodnota, maximální délka je 10 číslic. 
 |**dttm** |*String*|Datum a čas odeslání požadavku ve formátu `YYYYMMDDHHMMSS`.
+|payMethod|*String*|Typ implicitní platební metody, která bude nabídnuta zákazníkovi. Povolené hodnoty: `card` = platba kartou, `card#LVP` = platba kartou s indikací _low value payment_ (výjimka ze silného ověření pro platby nízkých částek). Nepovinný parametr, přidáno 06/2024, defaultní hodnota: `card`.
 |clientIp |*String*|IP adresa zákazníka (jeho prohlížeče) přistupujícího na e-shop obchodníka, formát ipv4 nebo ipv6. Pokud je `clientInitiated` = true, je parametr povinný.
 |totalAmount |*Number*|Celková cena v setinách základní měny. Pokud není vyplněno, přebírá se hodnota z *OneClick šablony*. Pokud je `totalAmount` vyplněn, musí být vyplněn také parametr `currency`.
 |currency |*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `RON`, `NOK`, `SEK`. Pokud není vyplněno, přebírá se hodnota z *OneClick šablony*.  Pokud je `currency` vyplněn, musí být vyplněn také parametr `totalAmount`.
