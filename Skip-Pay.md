@@ -125,7 +125,7 @@ _**Jakmile je transakce uhrazena od Skip Pay a částka transakce je připravena
 
 ## Rekapitulace stavů transakce službu Skip Pay
 
-[[img/cs_CZ/stavy-skip-pay-cz.png | height=600px]]
+[[img/cs_CZ/stavy-skip-pay-cz.png | height=800px]]
 
 ## Zrušení žádosti (objednávky) 
 
