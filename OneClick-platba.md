@@ -55,7 +55,7 @@ Zákazník sice nemá možnost zrušit souhlas s prováděním OneClick plateb p
 
 1. Registrační platba nebyla úspěšně dokončena - pokud není úvodní platba ověřena, autorizována a neprojde kompletním clearingem, nemůže být považována za registrační platbu k OneClick platbě. Používáte-li manuální uzavření platby (včetně uzavření na nižší částku), nezapomeňte platbu uzavřít.
 
-2. Od poslední OneClick platby uplynulo více než 12 měsíců.
+2. Od poslední OneClick platby uplynulo více než 13 měsíců.
 
 3. Platnost karty zaregistrované pro OneClick platbu uplynula.
 
