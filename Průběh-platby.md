@@ -28,7 +28,7 @@ Diagram ukazuje provedení platby ze strany plátce a předpokládá, že dojde 
 
 **4) Platba potvrzena:** <a name="payment-confirmed-state">&nbsp;</a> Tento stav nastane po úspěšném provedení transakce v případě, že je automatické zařazení do zúčtování vypnuto. Již v založení platby říkáme, zda chceme transakci ihned po potvrzení automaticky poslat do zúčtování a převést tak peníze na účet obchodníka, nebo zda [necháme autorizovanou transakci čekat](Zaúčtování-platby-kartou-na-menší-částku), např. až připravíme zboží, a teprve po odeslání zboží pošleme transakci do zúčtování. 
 
-V tomto stavu je možné ponechat platbu maximálně po dobu tří dní (původně nastaveno na sedm dní, změněno od 09/2023), kdy je platba ze strany banky garantována a na kartě plátce jsou prostředky blokovány. POZOR! Po uplynutí této doby již není možné transakci zařadit do zúčtování! (platba je odvolána, prostředky na kartě plátce jsou systémem automaticky odblokovány a banka platbu již negarantuje).
+V tomto stavu je možné ponechat platbu maximálně po dobu sedmi dnů, kdy je platba ze strany banky garantována a na kartě plátce jsou prostředky blokovány. POZOR! Po uplynutí této doby již není možné transakci zařadit do zúčtování! (platba je odvolána, prostředky na kartě plátce jsou systémem automaticky odblokovány a banka platbu již negarantuje).
 
 **5) Platba odvolána:** Dokud neprojde potvrzená platba zúčtováním, lze ji odvolat. To znamená, že nebude vůbec držiteli karty účtována, blokované prostředky na kartě se uvolní a neplatí se žádný poplatek. Tento stav je koncový a nelze jej vrátit. Počet odvolaných plateb obchodníkem je bankou monitorován.
 
