@@ -102,7 +102,7 @@ Níže uvedený postup zaručí bezpečné vygenerování klíče a vystavení k
 
 1. obchodník si vygeneruje certificate request, např. pomocí příkazu
 ```
- openssl req -new -newkey rsa:2048 -nodes -keyout merchant_identity.key -out merchant_identity.csr
+openssl req -new -newkey rsa:2048 -nodes -keyout merchant_identity.key -out merchant_identity.csr
 ``` 
 2. u Merchant ID vytvořeného v předchozí části zvolit možnost "Create Certificate" v části "Apple Pay Merchant Identity Certificate"
 1. provést upload souboru `merchant_identity.csr` vytvořeného v prvním kroku
