@@ -271,7 +271,7 @@ Content-Type: application/json
 |500    |**EET Rejected** (EET hlášení bylo odmítnuto FS)
 |600    |**mallpay payment declined in precheck** (operaci `mallpay/init` nelze dokončit z důvodu zamítnutí žádosti v systému mallpay)
 |700	|**Oneclick template not found** (OneClick šablona nebyla nalezena)
-|710	|**Oneclick template payment expired** (OneClick šablona nebyla použita více jak 12 měsíců, platba expirovala)
+|710	|**Oneclick template payment expired** (OneClick šablona nebyla použita více jak 13 měsíců, platba expirovala)
 |720	|**Oneclick template card expired** (karta pro OneClick šablonu expirovala)
 |730	|**Oneclick template customer rejected** (OneClick šablona byla zrušena na pokyn zákazníka)
 |740	|**Oneclick template payment reversed** (OneClick šablona byla reverzována)
