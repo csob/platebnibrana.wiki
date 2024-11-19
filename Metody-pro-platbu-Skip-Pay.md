@@ -287,7 +287,7 @@ Pozor! Do datové struktury reference na položku objednávky je nutné uvádět
 |---|---|---
 |**code**|*String*|Kód položky (interní pro e-shop). Slouží pro identifikaci položky objednávky, max. délka 50 znaků.
 |ean|*String*|Kód EAN, max. délka 15 znaků. 
-|**name**|*String*|Název položky, max. délka 200 znaků.
+|name|*String*|Název položky, max. délka 200 znaků.
 |type|*String*|Typ položky, povolené hodnoty:<br/>`PHYSICAL`<br/>`DISCOUNT`<br/>`SHIPPING_FEE`<br/>`SALES_TAX`<br/>`DIGITAL`<br/>`GIFT_CARD`<br/>`STORE_CREDIT`<br/>`FEE`<br/>`INSURANCE`.
 |quantity|*Number*|Množství. Pokud je prázdné, odpovídá hodnotě 1.
 
