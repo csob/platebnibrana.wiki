@@ -281,7 +281,7 @@ V následující části je uveden přehled výše zmíněných **datových stru
 >#### **Datová struktura item reference (Reference na položku objednávky)** <a name="item-reference">&nbsp;</a>
 
 Tato datová struktura se použije pro předání reference na doručené, odeslané nebo zrušené položky objednávky v rámci volání `mallpay/logistics` anebo pro předání reference na vrácené položky objednávky v rámci volání `mallpay/refund`.
-Pozor! Do datové struktury reference na položku objednávky je nutné uvádět stejnou hodnotu položky `code` jako při zakládání objednávky v datové struktuře `OrderItem` ve volání `mallpay/init`. Pokud nebude stejná, neprojdou v systému Skip Pay validace. 
+Pozor! Do datové struktury reference na položku objednávky je nutné uvádět stejnou hodnotu položky `code` jako při zakládání objednávky v datové struktuře `OrderItem` ve volání `mallpay/init`. V případě vyplnění položky `name` (tato položka je v rámci volání `mallpay/logistics` a `mallpay/refund` nepovinná), musí být předávaná hodnota také shodná s původní hodnotou předávanou při založení objednávky. Pokud nebude stejná, neprojdou v systému Skip Pay validace. 
 
 | Položka | Typ | Popis
 |---|---|---
