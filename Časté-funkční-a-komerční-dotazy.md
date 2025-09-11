@@ -58,3 +58,7 @@ Ve většině případů je problémem nepovolení internetových transakcí na 
 ### Je možné přijímat karty i na výdejně zboží?
 
 Samozřejmě. Výdejnu zboží je možné vybavit platebním terminálem, který vám v balíčku s akceptací karet online rádi nabídneme za zvýhodněných podmínek. Transakce online i z terminálů pak můžete jednoduše spravovat v jednom administrátorském systému [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) (přístupové údaje najdete ve vaší smlouvě s bankou). 
+
+### Jaká je minimální částka pro autorizační platbu?
+
+Doporučujeme nastavit částku vyšší než 0,41 CZK (nebo příslušný ekvivalent v cizí měně, například 0,017 EUR).
