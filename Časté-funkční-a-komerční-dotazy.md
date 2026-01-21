@@ -62,3 +62,40 @@ Samozřejmě. Výdejnu zboží je možné vybavit platebním terminálem, který
 ### Jaká je minimální částka pro autorizační platbu?
 
 Doporučujeme nastavit částku vyšší než 0,41 CZK (nebo příslušný ekvivalent v cizí měně, například 0,017 EUR).
+
+### Oznámení o změně způsobu zpracování refundací
+
+Vážení klienti,
+na základě závazných pravidel karetních asociací dochází ke změně způsobu zpracování vrácení peněz (dále jen „refundace“).
+
+Nově bude refundace online autorizována vydavatelem karty – podobně jako běžná platba, tedy při její iniciaci. Refundy byly doposud zpracovávány asynchronně, jako advice, a proto se nemohlo stát, že by byly vydavatelem karty zamítnuty. Odpověď na požadavek payment/refund nečekala na samotné zpracování refundace, obchodník se tedy informaci ohledně skutečného stavu refundace nedozvěděl.
+
+Nově budou vydavatelé moci poskytnout držiteli karty potvrzení prostřednictvím internetového bankovnictví nebo jiných nástrojů o tom, že žádost o vrácení peněz byla přijata. To povede ke snížení počtu dotazů souvisejících s vrácením peněz, čímž se sníží počet telefonátů do call centra na straně vydavatele karty či obchodníka, a naopak se zvýší spokojenosti držitelů karet.
+
+Po nasazení úpravy Vám (obchodníkovi) budeme schopni vracet informaci o skutečném stavu refundace. Pokud nebude refund úspěšný, budeme rozlišovat chybu technickou a obchodní.
+
+Platící zákazníci díky této změně získají okamžitou informaci, zda jejich žádost o online refundaci byla schválena, nebo zamítnuta. 
+
+Je možné, že platící zákazník iniciuje více požadavků na refundaci. V případě zamítnutí refundace z technických důvodů (např. dočasná nedostupnost služby, časový limit na zpracování online refundace, chyba v síťové komunikaci) je opakování požadavku opodstatněné. Pokud je refundace zamítnuta z obchodních důvodů, opakované zasílání požadavku nemá opodstatnění. Doporučujeme tedy, abyste v případě obchodní chyby provedli maximálně ještě jeden pokus, a pokud bude také zamítnut, bude nutné refundaci vyřešit mimo platební bránu.
+
+Z pohledu obchodníka přináší okamžité rozhodnutí jasný přehled o stavu refundací, eliminuje zbytečné manuální kroky a snižuje riziko chyb. Tím se zlepšuje efektivita interních procesů a obchodník může rychleji uzavřít případné spory, což vede k lepšímu cash flow.
+
+#### Jak to doposud fungovalo
+Doposud jste byli zvyklí použít stávající metodu payment/refund a okamžitě dostat odpověď od platební brány (v řádu milisekund), že požadavek byl přijat a začal se zpracovávat. Stav refundu jste si mohli ověřit zasláním požadavku payment/status, a pokud se jednalo o první refund, stav se po úspěšném zpracování refundu změnil ze stavu 8 (zaúčtováno) na stav 10 (refundováno). Při druhém a dalším refundu jste si však nemohli ověřit možnost zpracování refundu (transakce již byla ve stavu 10 a nedocházelo tak ke změně stavu).
+
+#### Co se mění
+- Po zavolání metody payment/refund si na výsledek počkáte o něco déle – požadavek se zpracuje u vydavatele karty.
+- Odpověď od brány bude stále rychlá, ale přibude zpoždění cca 3–7 sekund, než se vrátí finální výsledek. V krajních případech vytížení se může tato doba prodloužit maximálně na 32 sekund.
+
+V případě HTTP response code pro eAPI v intervalu 500 až 599 a resultCode 900 se jedná o technickou chybu a má smysl opakovat požadavek na refund.
+U technické chyby je možné, že došlo k chybě z důvodu nedostupnosti některého ze systémů, přerušení spojení apod. Zde je tedy předpoklad, že pokud bude refund zaslán s určitým časovým rozestupem znovu, bude zpracován úspěšně. Doporučujeme tedy, abyste po určitém čase (např. po 1 hodině) zaslali požadavek na payment/refund znovu.
+
+V případě HTTP response code pro eAPI v intervalu 200 až 299 a resultCode 190 se jedná o obchodní chybu a nemá smysl požadavek na refund opakovat několikrát.
+U obchodní chyby se převážně jedná o zamítnutí ze strany vydavatele. Z minulosti máme zkušenost, že pokud byl refund zamítnut ze strany vydavatele, byly i další opakované pokusy zamítnuty. Doporučujeme tedy, abyste v případě obchodní chyby provedli ještě jeden pokus, a pokud bude také zamítnut, bude nutné refundaci vyřešit mimo platební bránu.
+
+#### Co se v rámci požadavků karetních asociací mění
+Zpracování u této operace bude synchronní, parametr paymentStatus v návratových hodnotách obsahuje finální stav platebního požadavku (Platba vrácena) nebo chybový stav. Stav platebního požadavku je také možné sledovat přes payment/status. Doba zpracování platebního požadavku je stejná jako u zpracování platebních požadavků.
+
+Po obdržení response code ze strany platební brány musíte počítat s tím, že může přijít zamítavá odpověď od vydavatele karty. Vaše systémová logika musí umět správně reagovat na zamítnutí refundace. Tato změna se Vás nedotkne, pokud máte správně podle dokumentace na GitHubu naimplementováno eAPI verze 1.9.
+
+Jsme přesvědčeni, že tato změna, vycházející z požadavků asociací, významně přispěje ke zlepšení zákaznické zkušenosti při refundacích.
