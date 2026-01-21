@@ -506,8 +506,6 @@ Od eAPI v1.5 lze provést tzv. částečný refund vyplněním nepovinného para
 |statusDetail|*String*|Detailní stav platby (tzv. mikrostav), obsahuje například důvod zamítnutí platby, viz [popis](Průběh-platby#status-detail).
 |**signature**|*String*|Podpis odpovědi, kódováno v BASE64.
 
-Zpracování u této operace je asynchronní, parametr `paymentStatus` v návratových hodnotách proto obsahuje aktuální stav platebního požadavku (*Platba zúčtována*), stav platebního požadavku je možné sledovat přes `payment/status`.
-
 ***Příklad návratových hodnot pro payment/refund:***
 ```JSON
 {
@@ -515,7 +513,7 @@ Zpracování u této operace je asynchronní, parametr `paymentStatus` v návrat
   "dttm":"20220125133016",
   "resultCode": 0,
   "resultMessage":"OK",
-  "paymentStatus": 8,
+  "paymentStatus": 10,
   "authCode": "F7A23E",
   "signature":"base64-encoded-response-signature"
  }
