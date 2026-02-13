@@ -261,7 +261,7 @@ Content-Type: application/json
 |150	|**Payment not in valid state** (nesprávný stav platby, operaci nelze provést)
 |160	|**Payment method disabled** (operace není povolena, obchodník si o nastavení musí smluvně zažádat)
 |170	|**Payment method unavailable** (nedostupnost poskytovatele metody, služba není v tomto čase dosažitelná)
-|180	|**Operation not allowed** (nepovolená operace)
+|180	|**Operation not allowed** (nepovolená operace), hodnota resultMessage obsahuje detailní popis chyby (např. "Full trx amount already refunded")
 |190	|**Payment method error** (chyba ve zpracování u poskytovatele metody)
 |200	|**Duplicate purchaseId** (duplicitní `purchaseId` pro NEJsplátku)
 |230	|**Merchant not onboarded for MasterPass** (obchodník není registrovaný v MasterPass), deprecated
