@@ -502,7 +502,7 @@ Od eAPI v1.5 lze provést tzv. částečný refund vyplněním nepovinného para
 |**resultCode**|*Number*|Výsledek operace, [viz výčet](Volání-rozhraní-eAPI#operation-return-code).
 |**resultMessage**|*String*|Textový popis výsledku operace.
 |paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](Průběh-platby#trx-life-cycle).
-|authCode|*String*|Autorizační kód platby. Vrací se pouze v případě, že platba je ve stavu Zúčtováno (8), Zpracování vrácení (9) nebo ve stavu Platba vrácena (10).
+|authCode|*String*|Autorizační kód platby. Vrací se pouze v případě, pokud resultCode = 0 a platba je ve stavu Zúčtováno (8), Zpracování vrácení (9) nebo ve stavu Platba vrácena (10).
 |statusDetail|*String*|Detailní stav platby (tzv. mikrostav), obsahuje například důvod zamítnutí platby, viz [popis](Průběh-platby#status-detail).
 |**signature**|*String*|Podpis odpovědi, kódováno v BASE64.
 
