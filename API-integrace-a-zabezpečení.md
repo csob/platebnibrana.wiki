@@ -20,7 +20,7 @@ Platební brána má k dispozici *veřejnou část klíče*, pomocí které mů�
 
 > **Integrační prostředí (iBrána)**
 > 
-> Pro integraci a otestování napojení e-shopu na eAPI platební brány je pro obchodníka k dispozici integrační prostředí (tzv. iBrána) bežící na adrese `https://iapi.iplatebnibrana.csob.cz`. 
+> Pro integraci a otestování napojení e-shopu na eAPI platební brány je pro obchodníka k dispozici integrační prostředí (tzv. iBrána) běžící na adrese `https://iapi.iplatebnibrana.csob.cz`. Při komunikaci s tímto prostředím obchodník nesmí využívat pevně stanovené (fixní) IP adresy.
 > 
 > V tomto prostředí je 3DS autentizace a vlastní autorizace plateb prováděna oproti simulátoru, nicméně samotná funkcionalita platební brány včetně eAPI a uživatelského rozhraní je identická s produkčním prostředím. Obchodník tak může otestovat nejenom vlastní přechod z e-shopu na platební bránu a zpět (předávání parametrů), ale i finální vzhled platební brány - zobrazení loga obchodníka a jeho kontaktních údajů, zobrazení košíku a barevného schématu.
 
