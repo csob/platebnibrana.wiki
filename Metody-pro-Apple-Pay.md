@@ -113,7 +113,7 @@ Viz také popis platební metody [Apple Pay](Apple-Pay).
 |**orderNo**	|*String*|Referenční číslo objednávky využívané pro párování plateb, které bude uvedeno také na výpisu z banky. Numerická hodnota, maximální délka je 10 číslic.
 |**dttm**|String|Datum a čas odeslání požadavku ve formátu `YYYYMMDDHHMMSS`.
 |**clientIp**|String|IP adresa zákazníka (jeho browseru) přistupující na e-shop obchodníka, formát ipv4 nebo ipv6.
-|**totalAmount**|*Number*|Celková cena v setinách základní měny. Tato hodnota bude zobrazena na platební bráně jako celková částka k zaplacení.
+|**totalAmount**|*Number*|Celková cena v setinách základní měny. Tato hodnota bude zobrazena na platební bráně jako celková částka k zaplacení. U měny 'HUF' musí být částka zaokrouhlena na celé forinty, tj. setiny základní měny jsou vždy nastaveny na 0). Příklady: pro částku 100,50 CZK zadejte hodnotu 10050 (celková částka je v haléřích), pro částku 201 HUF zadejte hodnotu 20100 (celková částka je ve filérech, hodnota musí být zaokrouhlena na celé forinty; hodnota totalAmount pro HUF končí vždy na '00').
 |**currency**	|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `RON`, `NOK`, `SEK`.
 |closePayment|*Boolean*|Indikuje, zda má být platba automaticky zahrnuta do uzávěrky a proplacena. Povolené hodnoty: `true` / `false`. Od verze 1.9 nepovinný parametr, defaultní hodnota: `true`.
 |**payload**|*String*|Data ve formátu JSON přijatá obchodníkem z Apple Pay (atribut `paymentData` v přijatých [datech](Apple-Pay#implementace-endpointu-pro-posl%C3%A1n%C3%AD-autoriza%C4%8Dn%C3%ADho-po%C5%BEadavku) od Apple Pay). Obchodník kóduje jako BASE64 a následně předává v parametru `payload`.
