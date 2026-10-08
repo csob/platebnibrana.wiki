@@ -13,7 +13,7 @@ Diagram ukazuje provedení platby ze strany plátce a předpokládá, že dojde 
 ---
 **Transakce platby** prochází několika kroky, které ovlivňuje obchodník, plátce a stav platební karty. Celý životní cyklus od založení platby po její dokončení a možné následné stavy na popud obchodníka ukazuje diagram níže, popíšeme si je detailně:
 
-[[img/cs_CZ/state-transitions-cz.png | height=679px]]
+[[img/cs_CZ/state-transitions-v2-cz.png | height=679px]]
 
 **1) Platba založena** je úvodní stav po volání metody [`payment/init`](Základní-metody#payment-init-operation). Po úspěšném založení se vyčkává na přesměrování plátce z e-shopu na stránku platební brány. Pokud založení transakce nelze provést, například z důvodu chyby ve vstupních datech nebo nepovolené operace daného obchodníka, požadavek přejde do  do stavu [6) Platba zamítnuta](Průběh-platby#payment-denied-state).
 
