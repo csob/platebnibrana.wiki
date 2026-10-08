@@ -19,8 +19,6 @@ V případě prvního refundu je transakce ze stavu _8-Payment settled_ změněn
 
 V případě druhého a následujícího refundu je transakce ze stavu _10-Payment returned_ změněna na _9-Payment refund processing_ (d), po dokončení autorizace je stav změněn na _10-Payment returned_ (b). Případné zamítnutí refundu vydavatelem karty je indikováno pomocí dle [popisu](https://github.com/csob/platebnibrana/wiki/%C4%8Cast%C3%A9-funk%C4%8Dn%C3%AD-a-komer%C4%8Dn%C3%AD-dotazy#ozn%C3%A1men%C3%AD-o-zm%C4%9Bn%C4%9B-zp%C5%AFsobu-zpracov%C3%A1n%C3%AD-refundac%C3%AD).
 
-V případě druhého a následujícího refundu je transakce ze stavu _10-Payment returned_ změněna na _9-Payment refund processing_ (d), po dokončení autorizace je stav změněn na _10-Payment returned_ (b). Případné zamítnutí refundu vydavatelem karty je indikováno pomocí dle [popisu](https://github.com/csob/platebnibrana/wiki/%C4%8Cast%C3%A9-funk%C4%8Dn%C3%AD-a-komer%C4%8Dn%C3%AD-dotazy#ozn%C3%A1men%C3%AD-o-zm%C4%9Bn%C4%9B-zp%C5%AFsobu-zpracov%C3%A1n%C3%AD-refundac%C3%AD).
-
 **1) Platba založena** je úvodní stav po volání metody [`payment/init`](Základní-metody#payment-init-operation). Po úspěšném založení se vyčkává na přesměrování plátce z e-shopu na stránku platební brány. Pokud založení transakce nelze provést, například z důvodu chyby ve vstupních datech nebo nepovolené operace daného obchodníka, požadavek přejde do  do stavu [6) Platba zamítnuta](Průběh-platby#payment-denied-state).
 
 **2) Platba probíhá** po přesměrování plátce na stránku platební brány. Na pozadí probíhající platby se odehrává mnoho kroků provedení platby kartou. Tyto kroky jsou pro obchodníka skryty za průběhem platby, zajímá ho až samotný výsledek. Ten může být:
